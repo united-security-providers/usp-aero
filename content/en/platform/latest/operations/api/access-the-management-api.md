@@ -6,28 +6,25 @@ weight: 10
 # Access the management API
 
 Scripts, CI pipelines and other machines can call the same API that the management GUI uses,
-without a person signing in. Such a caller is an **API client**: it has a client ID, a secret and a
+without a person signing in. Such a caller is an **API client**. It has a client ID, a secret and a
 role. With the ID and secret it requests a short-lived token from the appliance (OAuth 2.0 client
 credentials grant) and sends that token with every API call.
 
 ## Create an API client
 
-1. Open [User Management → API Clients](../../reference/gui/user-management/api-clients) and click
-   "Add API Client".
-2. Enter a [Client ID](../../reference/gui/user-management/api-clients#id), for example
-   `ci-pipeline`, and a description that says who owns the client.
-3. Select the [Role](../../reference/gui/user-management/api-clients#role). Choose `Viewer` if the
-   client only reads, `Administrator` only if it has to change or deploy configuration.
+1. Open [User Management → API Clients](../../reference/gui/user-management/api-clients) and click "Add API Client".
+2. Enter a [Client ID](../../reference/gui/user-management/api-clients#id), for example `ci-pipeline`, and a description that says who owns the client.
+3. Select the [Role](../../reference/gui/user-management/api-clients#role). Choose `Viewer` if the client only reads, `Administrator` only if it has to change or deploy
+   configuration.
 
    ![Create API Client dialog with client ID, description, role and the Enabled switch](../../assets/images-user-management/add_api_client.png)
 
-4. Save. The secret is shown **once**: click "Copy secret" and store it in the secret store of the
-   script or pipeline before you close the dialog.
+4. Save. The secret is shown **once**. Click "Copy secret" and store it in the secret store of the script or pipe
+   linebefore you close the dialog.
 
    ![API Client Secret dialog with the generated secret and the Copy secret button](../../assets/images-user-management/api_client_secret.png)
 
-5. [Create a revision and deploy it](../../concepts/configuration-lifecycle). The client can get
-   tokens only after the deployment.
+6. [Create a revision and deploy it](../../concepts/configuration-lifecycle). The client can get tokens only after the deployment.
 
 ## Get a token
 
@@ -70,9 +67,37 @@ curl -s -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
   -X POST "$AERO/api/clm/components/activation" -d '["waap"]'
 ```
 
+Every endpoint is described in the OpenAPI schema of the
+[Aero Platform](../../reference/api/openapi-schema/) and of [Aero WAAP](../../../../waap/latest/reference/api/openapi-schema/).
+Every action in the management GUI is an API call, so the network view of the browser's developer
+tools also shows which requests a task takes.
+
 An API client can do what a user with the same role can do, with a few exceptions, see
 [Roles and permissions](../../concepts/roles-and-permissions#api-clients). Every change it makes is
 logged with its ID, for example `ci-pipeline (API client) POST /api/clm/components/activation -> 200`.
+
+## Apply configuration changes
+
+A change made through the API is a draft change, exactly as one saved in the GUI, see
+[Configuration lifecycle](../../concepts/configuration-lifecycle). To make it effective, create a
+revision of the component and deploy it (Administrator only). The example deploys the changes of the
+WAAP component, `GET /api/clm/components` lists the names of all components:
+
+```bash
+# 1. The ID of the component's current draft
+DRAFT=$(curl -s -H "Authorization: Bearer $TOKEN" "$AERO/api/clm/components/waap" | jq -r .draftId)
+
+# 2. Create a revision from it, with a message for the configuration history
+curl -s -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+  -X POST "$AERO/api/clm/components/waap/drafts/$DRAFT/commit" -d '{"message": "Add backend app01"}'
+
+# 3. Deploy the newest revision
+curl -s -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+  -X POST "$AERO/api/clm/components/activation" -d '["waap"]'
+
+# 4. Poll the deployment until status.code is DONE or FAILURE
+curl -s -H "Authorization: Bearer $TOKEN" "$AERO/api/clm/components/activation" | jq .status
+```
 
 ## HA clusters
 
