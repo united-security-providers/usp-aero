@@ -55,8 +55,14 @@ The name is a label for the backend, just visible in the configuration.
 
 A backend endpoint consists of an IP address and port, as well as an optional host header value.
 IPv4 and IPv6 are supported (given matching network interface configuration). More than one endpoint
-can be added by clicking the "+" icon, up to 256. If multiple endpoints are configured for the
-backend, various types of load-balancing can be enabled for them (see below).
+can be added by clicking the "+" icon, up to 256. The [Load Balancer](#loadBalancer) and
+[Backend Stickiness](#stickinessEnabled) settings are only shown when the backend has more than one
+endpoint.
+
+A backend with a single endpoint has no load balancer and no stickiness settings. When endpoints are
+removed until one is left, saving removes these settings. If a Load Balancer other than
+`Least Request` was chosen or Backend Stickiness was on, the dialog "Remove Load Balancing Settings"
+asks for confirmation first.
 
 ### Address {#address}
 
@@ -82,7 +88,9 @@ The value sent as the `Host` header to this backend endpoint with every request.
 
 ### Load Balancer {#loadBalancer}
 
-There are several different types of load-balancing available:
+How requests are distributed across the backend's endpoints. The field is only shown when the
+backend has more than one [endpoint](#backendEndpoints). There are several different types of
+load-balancing available.
 
 - **Least Request**
 - **Random** - Requests are distributed to the endpoints in a random fashion.
@@ -94,6 +102,8 @@ There are several different types of load-balancing available:
 - **Default:** `Least Request`
 
 ### Backend Stickiness {#stickinessEnabled}
+
+The switch is only shown when the backend has more than one [endpoint](#backendEndpoints).
 
 If enabled, requests from one client keep going to the same backend endpoint. Aero WAAP adds a
 cookie to the response holding the endpoint that served the client, with the path `/`. While a
