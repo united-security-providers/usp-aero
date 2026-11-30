@@ -131,8 +131,8 @@ value has no effect.
 The lifetime of the cookie.
 
 - **Session** - the cookie has no expiry and is discarded when the browser is closed.
-- **Permanent** - the cookie expires after the [Session Timeout](#absoluteTimeout), also across browser
-  restarts.
+- **Permanent** - the cookie expires after the [Session Timeout](#absoluteTimeout),
+  also survives browser restarts.
 
 - **Values:** `Session` or `Permanent`
 - **Default:** `Session`

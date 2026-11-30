@@ -17,9 +17,10 @@ balanced as if stickiness were off.
 
 1. Open the backend and stay on the [Settings](../reference/gui/backends/backends/#tab-settings) tab.
 2. Turn on [Backend Stickiness](../reference/gui/backends/backends#stickinessEnabled).
-3. Optionally enter a [Cookie Name](../reference/gui/backends/backends#cookieName). Leave it empty to
-   let each route that uses the backend keep its own stickiness. Enter a name if all those routes
-   must send a client to the same endpoint, for example because they are parts of one application.
+3. Optionally enter a [Cookie Name](../reference/gui/backends/backends#cookieName).
+   Leave it empty to let each route that uses the backend keep its own stickiness (a name is generated for each route).
+   Enter a name if all those routes must send a client to the same endpoint,
+   for example because they are parts of one application.
 4. Choose the [lifetime](../reference/gui/backends/backends#lifetimeType).
    - **Session** keeps the client on its endpoint until the browser is closed.
    - **Permanent** keeps it there across browser restarts, until the
