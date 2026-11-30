@@ -366,6 +366,10 @@ first request.</p>
 <p>Aero WAAP tracks this with a cookie that it sets itself. The application does not need to change, but
 the client must accept cookies. A client that drops the cookie, such as a simple API client, is
 balanced as if stickiness were off.</p>
+<p>Stickiness needs a backend with at least two
+<a href="/usp-aero/waap/latest/reference/gui/backends/backends/#backendEndpoints">endpoints</a>
+. With a single endpoint, the switch
+is not shown.</p>
 <ol>
 <li>Open the backend and stay on the <a href="/usp-aero/waap/latest/reference/gui/backends/backends/#tab-settings">Settings</a>
  tab.</li>
@@ -391,6 +395,8 @@ no shorter than the application's own session.</li>
 </ol>
 <p>If the endpoint a client is sticky to fails its health check or is removed from the backend, the next
 request goes to another endpoint, and the client's session on the old one is lost.</p>
+<p>If endpoints are removed until the backend has only one left, saving the backend removes the
+stickiness settings. A dialog asks for confirmation first.</p>
 <h2 id="related">Related</h2>
 <ul>
 <li><a href="/usp-aero/waap/latest/reference/gui/backends/backends/">Backends</a>

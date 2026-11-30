@@ -470,8 +470,15 @@ digits, spaces and hyphens</li>
 <h3 id="backendEndpoints">Backend endpoints</h3>
 <p>A backend endpoint consists of an IP address and port, as well as an optional host header value.
 IPv4 and IPv6 are supported (given matching network interface configuration). More than one endpoint
-can be added by clicking the &quot;+&quot; icon, up to 256. If multiple endpoints are configured for the
-backend, various types of load-balancing can be enabled for them (see below).</p>
+can be added by clicking the &quot;+&quot; icon, up to 256. The <a href="#loadBalancer">Load Balancer</a>
+ and
+<a href="#stickinessEnabled">Backend Stickiness</a>
+ settings are only shown when the backend has more than one
+endpoint.</p>
+<p>A backend with a single endpoint has no load balancer and no stickiness settings. When endpoints are
+removed until one is left, saving removes these settings. If a Load Balancer other than
+<code>Least Request</code> was chosen or Backend Stickiness was on, the dialog &quot;Remove Load Balancing Settings&quot;
+asks for confirmation first.</p>
 <h3 id="address">Address</h3>
 <p>The backend endpoint's IP address or hostname.</p>
 <ul>
@@ -495,7 +502,10 @@ wildcard</li>
 <li><strong>Default:</strong> none</li>
 </ul>
 <h3 id="loadBalancer">Load Balancer</h3>
-<p>There are several different types of load-balancing available:</p>
+<p>How requests are distributed across the backend's endpoints. The field is only shown when the
+backend has more than one <a href="#backendEndpoints">endpoint</a>
+. There are several different types of
+load-balancing available.</p>
 <ul>
 <li>
 <p><strong>Least Request</strong></p>
@@ -518,6 +528,8 @@ then it starts again with the first one.</p>
 </li>
 </ul>
 <h3 id="stickinessEnabled">Backend Stickiness</h3>
+<p>The switch is only shown when the backend has more than one <a href="#backendEndpoints">endpoint</a>
+.</p>
 <p>If enabled, requests from one client keep going to the same backend endpoint. Aero WAAP adds a
 cookie to the response holding the endpoint that served the client, with the path <code>/</code>. While a
 request carries that cookie, it goes to that endpoint instead of the one the

@@ -12,6 +12,10 @@ Aero WAAP tracks this with a cookie that it sets itself. The application does no
 the client must accept cookies. A client that drops the cookie, such as a simple API client, is
 balanced as if stickiness were off.
 
+Stickiness needs a backend with at least two
+[endpoints](../reference/gui/backends/backends#backendEndpoints). With a single endpoint, the switch
+is not shown.
+
 1. Open the backend and stay on the [Settings](../reference/gui/backends/backends/#tab-settings) tab.
 2. Turn on [Backend Stickiness](../reference/gui/backends/backends#stickinessEnabled).
 3. Optionally enter a [Cookie Name](../reference/gui/backends/backends#cookieName).
@@ -27,6 +31,9 @@ balanced as if stickiness were off.
 
 If the endpoint a client is sticky to fails its health check or is removed from the backend, the next
 request goes to another endpoint, and the client's session on the old one is lost.
+
+If endpoints are removed until the backend has only one left, saving the backend removes the
+stickiness settings. A dialog asks for confirmation first.
 
 ## Related
 
