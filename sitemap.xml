@@ -640,6 +640,9 @@
     <loc>https://docs.united-security-providers.ch/usp-aero/waap/latest/reference/gui/backends/timeouts-and-limits/</loc>
   </url>
   <url>
+    <loc>https://docs.united-security-providers.ch/usp-aero/waap/latest/application-integration/backend-stickiness/</loc>
+  </url>
+  <url>
     <loc>https://docs.united-security-providers.ch/usp-aero/waap/1.0.x/reference/gui/vhosts/routes/access-control/</loc>
   </url>
   <url>

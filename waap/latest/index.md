@@ -37,6 +37,7 @@ revision.
 - [Backend TLS connections](https://docs.united-security-providers.ch/usp-aero/waap/latest/application-integration/tls/backend-tls/index.md)
 - [Header manipulation](https://docs.united-security-providers.ch/usp-aero/waap/latest/application-integration/header-manipulation/index.md)
 - [Cookie manipulation](https://docs.united-security-providers.ch/usp-aero/waap/latest/application-integration/cookie-manipulation/index.md)
+- [Keep a client on one backend endpoint](https://docs.united-security-providers.ch/usp-aero/waap/latest/application-integration/backend-stickiness/index.md)
 - [Rewrite the request path](https://docs.united-security-providers.ch/usp-aero/waap/latest/application-integration/translation/index.md)
 - [Redirect requests](https://docs.united-security-providers.ch/usp-aero/waap/latest/application-integration/redirect/index.md)
 - [Replace backend error pages](https://docs.united-security-providers.ch/usp-aero/waap/latest/application-integration/local-error-page/index.md)

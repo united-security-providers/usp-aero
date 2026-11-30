@@ -139,6 +139,8 @@
         
 <li><a href="/usp-aero/waap/latest/application-integration/cookie-manipulation/">Cookie manipulation</a></li>
         
+<li><a href="/usp-aero/waap/latest/application-integration/backend-stickiness/">Keep a client on one backend endpoint</a></li>
+        
 <li><a href="/usp-aero/waap/latest/application-integration/translation/">Rewrite the request path</a></li>
         
 <li><a href="/usp-aero/waap/latest/application-integration/redirect/">Redirect requests</a></li>
@@ -392,7 +394,19 @@
 </li>
 
       <li>
-  <a href="#backendStickiness">Backend Stickiness</a>
+  <a href="#stickinessEnabled">Backend Stickiness</a>
+</li>
+
+      <li>
+  <a href="#cookieName">Cookie Name</a>
+</li>
+
+      <li>
+  <a href="#absoluteTimeout">Session Timeout</a>
+</li>
+
+      <li>
+  <a href="#lifetimeType">Session / Permanent</a>
 </li>
 
       <li>
@@ -503,11 +517,55 @@ then it starts again with the first one.</p>
 <p><strong>Default:</strong> <code>Least Request</code></p>
 </li>
 </ul>
-<h3 id="backendStickiness">Backend Stickiness</h3>
-<p>If enabled, all requests coming from one client will be sent to the same backend endpoint.</p>
+<h3 id="stickinessEnabled">Backend Stickiness</h3>
+<p>If enabled, requests from one client keep going to the same backend endpoint. Aero WAAP adds a
+cookie to the response holding the endpoint that served the client, with the path <code>/</code>. While a
+request carries that cookie, it goes to that endpoint instead of the one the
+<a href="#loadBalancer">Load Balancer</a>
+ would pick. If that endpoint is no longer configured or not healthy, the
+Load Balancer picks another one and the cookie is replaced.</p>
+<p>Stickiness is set up separately for every route that uses the backend. See
+<a href="/usp-aero/waap/latest/application-integration/backend-stickiness/">Keep a client on one backend endpoint</a>
+ for when
+to use it.</p>
 <ul>
 <li><strong>Values:</strong> <code>on</code> or <code>off</code></li>
 <li><strong>Default:</strong> <code>off</code></li>
+</ul>
+<h3 id="cookieName">Cookie Name</h3>
+<p>The name of the stickiness cookie. If left empty, a name is generated for each route that uses the
+backend, so each route keeps its own stickiness. If set, every route that uses the backend uses the
+same cookie.</p>
+<ul>
+<li><strong>Values:</strong> letters, digits and the characters <code>!#$%&amp;'*+.^_`|~-</code>, at most 128 characters</li>
+<li><strong>Default:</strong> none, a name is generated</li>
+</ul>
+<h3 id="absoluteTimeout">Session Timeout</h3>
+<p>How long the cookie is kept by the browser when the lifetime is <code>Permanent</code>. With <code>Session</code>, this
+value has no effect.</p>
+<ul>
+<li><strong>Values:</strong> <a href="/usp-aero/waap/latest/reference/value-types/#duration">duration</a>
+</li>
+<li><strong>Default:</strong> none</li>
+<li><strong>Required:</strong> yes, when the lifetime is <code>Permanent</code></li>
+</ul>
+<h3 id="lifetimeType">Session / Permanent</h3>
+<p>The lifetime of the cookie.</p>
+<ul>
+<li>
+<p><strong>Session</strong> - the cookie has no expiry and is discarded when the browser is closed.</p>
+</li>
+<li>
+<p><strong>Permanent</strong> - the cookie expires after the <a href="#absoluteTimeout">Session Timeout</a>
+,
+also survives browser restarts.</p>
+</li>
+<li>
+<p><strong>Values:</strong> <code>Session</code> or <code>Permanent</code></p>
+</li>
+<li>
+<p><strong>Default:</strong> <code>Session</code></p>
+</li>
 </ul>
 <h3 id="used-in">Used in</h3>
 <p>Shows the virtual hosts and routes that reference this backend.</p>
