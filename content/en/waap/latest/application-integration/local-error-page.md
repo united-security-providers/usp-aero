@@ -49,8 +49,8 @@ Overwriting the status code goes one step further: it hides which kind of error 
 5. Select the [Local Error Page](../reference/gui/vhosts/error-pages#localErrorPageId) created in step 1.
 6. Optionally set an [Overwrite Status Code](../reference/gui/vhosts/error-pages#overwriteStatusCode).
 7. Optionally restrict the entry with an
-   [Additional Header Condition](../reference/gui/vhosts/error-pages#headerConditionEnabled), for example to replace
-   only HTML responses.
+   [Additional Header Condition](../reference/gui/vhosts/error-pages#headerConditionEnabled) on a request or response
+   header, for example to replace only HTML responses, or only requests from API clients.
 8. Save, then [create a revision and deploy it](../../../platform/latest/concepts/configuration-lifecycle) to apply
    the change.
 
@@ -111,6 +111,25 @@ need. Add a header condition so that only HTML responses are replaced:
 
 Entries with header conditions are checked first, so you can add a second `5xx` entry without a condition, with a
 JSON page, for all other responses. See [Which entry applies](../reference/gui/vhosts/error-pages#which-entry-applies).
+
+### Pick the error page from what the client asked for
+
+The backend's error response may not carry a `Content-Type` that tells HTML and JSON apart, especially when the
+backend fails early. Matching the request's `Accept` header makes the decision depend on what the client asked for.
+
+| Field                      | Value              |
+|----------------------------|--------------------|
+| Response Status            | `5xx`              |
+| Local Error Page           | `error.json`       |
+| Additional Header Condition| on                 |
+| Type                       | `Request`          |
+| Name                       | `Accept`           |
+| Match Type                 | `Contains`         |
+| Value                      | `application/json` |
+
+Add a second `5xx` entry without a condition, serving the HTML page, for every other client. A request condition and
+a response condition never collide, so one entry can also carry both when a page should match the request and the
+response at the same time.
 
 ## Good to know
 
