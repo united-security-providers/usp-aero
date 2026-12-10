@@ -25,7 +25,7 @@ The listener's IPv4 address.
 
 ### IPv6 Address {#ipv6-column}
 
-The listener's IPv6 address. Only shown when IPv6 support is enabled.
+The listener's IPv6 address.
 
 - **Values:** [IP address](../../value-types#ip-address)
 

@@ -66,8 +66,7 @@ Select the geographical timezone of the location of this server.
 ### NTP Server {#ntpServers}
 
 You may add one or multiple NTP servers that will be used to synchronize the system clock with. Add
-either a valid IPv4 or IPv6 address or a DNS hostname. IPv6 addresses are only accepted when IPv6
-support is enabled. Multiple time-servers can be added; they will
+either a valid IPv4 or IPv6 address or a DNS hostname. Multiple time-servers can be added; they will
 be queried for the current time in the configured order.
 
 - **Values:** [hostname or IP address](../../value-types#host). Up to 3 servers; each must be unique

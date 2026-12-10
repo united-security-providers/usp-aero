@@ -61,8 +61,7 @@ The DNS hostname of the participating cluster node.
 
 ### IP Address {#ipAddress}
 
-The IPv4 or IPv6 address of the participating cluster node. IPv6 addresses are only accepted when
-IPv6 support is enabled.
+The IPv4 or IPv6 address of the participating cluster node.
 
 - **Values:** [IP address](../../value-types#ip-address)
 - **Default:** none

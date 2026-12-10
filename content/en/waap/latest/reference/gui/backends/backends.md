@@ -57,8 +57,7 @@ IPv4 and IPv6 are supported (given matching network interface configuration). Mo
 can be added by clicking the "+" icon, up to 256, and at least one is required.
 The endpoints of one backend are either all IP addresses or all hostnames.
 If multiple endpoints are configured for the backend, various types of load-balancing can be enabled for them (see below).
-can be added by clicking the "+" icon, up to 256. The [Load Balancer](#loadBalancer) and
-[Backend Stickiness](#stickinessEnabled) settings are only shown when the backend has more than one
+The [Load Balancer](#loadBalancer) and [Backend Stickiness](#stickinessEnabled) settings are only shown when the backend has more than one
 endpoint.
 
 A backend with a single endpoint has no load balancer and no stickiness settings. When endpoints are
@@ -68,8 +67,7 @@ asks for confirmation first.
 
 ### Address {#address}
 
-The backend endpoint's IP address or hostname. IPv6 addresses are only accepted when IPv6 support
-is enabled.
+The backend endpoint's IP address or hostname.
 
 - **Values:** [IP address](../../value-types#ip-address) or [hostname](../../value-types#hostname)
 - **Required:** yes
@@ -95,8 +93,7 @@ How requests are distributed across the backend's endpoints. The field is only s
 backend has more than one [endpoint](#backendEndpoints). There are several different types of
 load-balancing available.
 
-- **Least Request** - Two healthy endpoints are picked at random. The request goes to the one with
-  fewer active requests.
+- **Least Request** - Healthy endpoints are picked at random. The request goes to the one with fewer active requests.
 - **Random** - Requests are distributed to the endpoints in a random fashion.
 - **Round Robin** - Each new request is forwarded to another endpoint until each endpoint was used,
   then it starts again with the first one.

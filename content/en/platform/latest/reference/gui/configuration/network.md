@@ -57,20 +57,6 @@ statically configured.
 - **Values:** `Static`, `DHCP`
 - **Required:** yes - once the interface is assigned
 
-### IPv4 {#ipv4Enabled}
-
-Turns the static IPv4 configuration of this interface on or off. Only shown when IPv6 support is
-enabled. Otherwise IPv4 is always configured. At least one IP version must be on.
-
-- **Values:** `on` or `off`
-
-### IPv6 {#ipv6Enabled}
-
-Turns the static IPv6 configuration of this interface on or off. Only shown when IPv6 support is
-enabled.
-
-- **Values:** `on` or `off`
-
 ### IP Address {#ipAddresses}
 
 Use the "Add IP Address" button to add an IP address for the system. The IP address must be
@@ -169,7 +155,7 @@ and its DNS name.
 
 ### IP Address {#ipAddress}
 
-The address of the host entry. IPv6 addresses are only accepted when IPv6 support is enabled.
+The address of the host entry.
 
 - **Values:** [IP address](../../value-types#ip-address)
 - **Required:** yes

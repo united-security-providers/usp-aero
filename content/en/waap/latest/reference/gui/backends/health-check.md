@@ -16,29 +16,28 @@ When enabled, backend endpoints are periodically checked for availability.
 
 ### Check Interval {#checkIntervalSec}
 
-How often the check is performed. If empty, the check runs every 3 seconds.
+How often the check is performed.
 
 - **Values:** a whole number of seconds, `0`–`99999`
 - **Default:** none
 
 ### Request Timeout {#requestTimeoutSec}
 
-How long to wait for a check to complete. If empty, the check times out after 1 second.
+How long to wait for a check to complete.
 
 - **Values:** a whole number of seconds, `0`–`99999`
 - **Default:** none
 
 ### Unhealthy Threshold {#unhealthyThreshold}
 
-How many failed checks in a row mark an endpoint unhealthy. If empty, 3 failed checks are needed.
+How many failed checks in a row mark an endpoint unhealthy.
 
 - **Values:** a whole number of 1 or more
 - **Default:** none
 
 ### Healthy Threshold {#healthyThreshold}
 
-How many successful checks in a row mark an endpoint healthy again. If empty, 1 successful check is
-enough.
+How many successful checks in a row mark an endpoint healthy again.
 
 - **Values:** a whole number of 1 or more
 - **Default:** none
@@ -60,8 +59,7 @@ Shown when the health check type above is set to "HTTP".
 
 ### Hostname {#hostname}
 
-The HTTP host requested during health checking. If empty, the endpoint's
-[Host Header](backends#hostHeader) is used, or else the hostname of the route that uses the backend.
+The HTTP host requested during health checking. Uses the endpoint's address if not specified.
 
 - **Values:** [IP address](../../value-types#ip-address) or [hostname](../../value-types#hostname)
 - **Default:** none

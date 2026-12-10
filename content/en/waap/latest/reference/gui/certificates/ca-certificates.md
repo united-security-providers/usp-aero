@@ -13,11 +13,6 @@ a certificate presented by someone else has to be validated - the certificate a
 Uploading or removing a CA certificate here does not change anything by itself; it becomes effective
 where it is selected.
 
-## List of CA certificates
-
-The list shows the same columns as the [Certificates](certificates-and-keys#alias-column) tab,
-without the Key column. The first column is called "Alias" here.
-
 ## Upload Certificate {#upload-certificate}
 
 Adds a CA certificate to the list. Drag the file into the upload field or choose it manually.
