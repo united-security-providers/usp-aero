@@ -28,12 +28,13 @@ What happens to a request whose address matches none of the rules.
 Selecting `Allow only listed IPs` and leaving the rules empty blocks every request to the route.
 The screen requires at least one rule while access control is on.
 
-- **Values:** `Allow only listed IPs` or `Block listed IPs`
+- **Values:** `Allow only listed IPs`, `Block listed IPs`
 - **Default:** `Allow only listed IPs`
+- **Required:** yes
 
 ## Rules {#rules}
 
-The addresses the access mode applies to. Add one with the **+** button. At least one is required.
+The addresses the access mode applies to. Add one with the **+** button; at least one is required.
 
 ### Type {#type}
 
@@ -46,7 +47,7 @@ Whether the rule matches one address or a whole network.
 
 The address the rule matches.
 
-- **Values:** an [IP address](../../../value-types#ip-address) for `Single IP`, or a
+- **Values:** an [IP address](../../../value-types#ip-address) for `Single IP`, a
   [CIDR range](../../../value-types#cidr) such as `10.0.0.0/8` for `CIDR Range`
 - **Required:** yes
 

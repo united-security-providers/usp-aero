@@ -5,7 +5,7 @@ weight: 20
 
 # Local Error Pages
 
-Error pages that a virtual host can serve instead of the backend's response. See
+Error pages that a virtual host can serve instead of the backend's response; see
 [Error Pages](../vhosts/error-pages#error-pages). Create a page in place, upload a single file, or
 upload an archive to add several at once. "Download All" downloads all error pages as an archive.
 
@@ -35,14 +35,14 @@ Open, download or delete a file.
 
 ## Error Page details
 
-Shows and edits a local error page.
+Allows to view/edit a local error page's details.
 
 ### Name {#name}
 
 A label used to reference this file in other configuration screens. Must be unique among the error
 pages.
 
-- **Values:** free text without the characters `/ \ < > | : & ( ) ; * ?`
+- **Values:** free text; the characters `/ \ < > | : & ( ) ; * ?` are not allowed
 - **Default:** none
 - **Required:** yes
 
@@ -59,7 +59,7 @@ The MIME content type served for this error page.
 The error page's content, edited in place. The content may contain
 [response variables](#response-variables).
 
-- **Values:** text of at most 1 MB. A `%` must start a response variable or be written as `%%`.
+- **Values:** text, at most 1 MB; a `%` must start a response variable or be written as `%%`
 - **Default:** none
 - **Required:** yes
 

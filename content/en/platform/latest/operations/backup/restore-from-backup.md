@@ -5,7 +5,7 @@ weight: 20
 
 # Restore from backup
 
-To restore this appliance from a downloaded backup archive, follow these steps.
+To restore this appliance from a downloaded backup archive:
 
 1. Open [Local backups and restore](../../reference/gui/backup/local-backups-and-restore) and choose "Restore Backup".
 2. Drag and drop the backup file into the predefined field, or choose it manually.

@@ -7,9 +7,10 @@ weight: 40
 
 ## Cookie Manipulation
 
-The "Cookie Manipulation" section of the route's [Headers](headers) tab changes cookies on the fly.
-It is configured separately for its "Request" and "Response" tabs. Cookie names must be unique
-within a tab. Up to 64 manipulations may be added per tab. Click the "+" icon to add one.
+Allows to change cookies on the fly, in the "Cookie Manipulation" section of the route's
+[Headers](headers) tab, configured separately for its "Request" and "Response" tabs.
+Cookie names must be unique within a tab. Up to 64 manipulations may be added per tab; click the "+"
+icon to add one.
 
 ### Action {#action}
 
@@ -40,15 +41,15 @@ The name of the cookie.
 The value to set. Not shown, and not required, when the action is `Remove`, or, on the "Response"
 tab, `Modify attributes if cookie present`.
 
-- **Values:** free text of at most 4096 characters, without spaces, quotes, commas, semicolons and
-  backslashes
+- **Values:** free text; spaces, quotes, commas, semicolons and backslashes are not allowed, at most
+  4096 characters
 - **Default:** none
 
 ## Attributes {#attributes}
 
-Used with "Modify attributes if cookie present", on the "Response" tab. At least one attribute is
+Used with "Modify attributes if cookie present", on the "Response" tab; at least one attribute is
 required for that action. Attribute names must be unique within an entry (case-insensitive). Up to
-32 attribute manipulations may be added. Click the "+" icon to add one.
+32 attribute manipulations may be added; click the "+" icon to add one.
 
 ### Action {#action-attribute}
 
@@ -76,10 +77,10 @@ the limits below.
 
 | Attribute                            | Value                                           |
 |--------------------------------------|-------------------------------------------------|
-| `Secure`, `HttpOnly`, `Partitioned`  | none, the field is not shown                    |
+| `Secure`, `HttpOnly`, `Partitioned`  | none; the field is not shown                    |
 | `SameSite`                           | one of `Strict`, `Lax`, `None`                  |
 | `Max-Age`                            | a whole number of seconds                       |
 | `Domain`, `Path`, `Expires`          | required, free text                             |
 
-- **Values:** free text of at most 4096 characters, without quotes, semicolons and backslashes
+- **Values:** free text; quotes, semicolons and backslashes are not allowed, at most 4096 characters
 - **Default:** none

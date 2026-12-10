@@ -18,7 +18,7 @@ Switching it off discards all settings below.
 
 ## Client Identification
 
-Clients are tracked by a client identifier. See
+Clients are tracked by a client identifier; see
 [How a client is identified](../../../protection/repeat-offender#how-a-client-is-identified).
 
 ### Client IPs Excluded From Detection {#excludedClientIPs}

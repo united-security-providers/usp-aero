@@ -21,7 +21,7 @@ The activation of a configuration revision. See [Deploying a configuration](gui/
 
 ### HA
 
-High Availability, a cluster setup providing continued operation across multiple server instances.
+High Availability: a cluster setup providing continued operation across multiple server instances.
 See [High Availability](gui/configuration/high-availability).
 
 ### Leader

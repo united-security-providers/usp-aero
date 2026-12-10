@@ -32,13 +32,13 @@ Open, download or delete a file.
 
 ## Static Content file details
 
-Shows and edits a static content file.
+Allows to view/edit a local Static Content file's details.
 
 ### Name {#name}
 
-The file's name.
+A label used to reference this file in other configuration screens.
 
-- **Values:** free text without the characters `/ \ < > | : & ( ) ; * ?`
+- **Values:** free text; the characters `/ \ < > | : & ( ) ; * ?` are not allowed
 - **Default:** none
 - **Required:** yes
 

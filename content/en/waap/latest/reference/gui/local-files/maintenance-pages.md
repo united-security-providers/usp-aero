@@ -6,7 +6,7 @@ weight: 30
 # Maintenance Pages
 
 Maintenance pages that a virtual host can serve on selected routes instead of forwarding the request
-to the backend. See [Maintenance Pages](../vhosts/error-pages#maintenance-pages). Create a page in
+to the backend; see [Maintenance Pages](../vhosts/error-pages#maintenance-pages). Create a page in
 place, upload a single file, or upload an archive to add several at once. "Download All" downloads all
 maintenance pages as an archive.
 
@@ -37,14 +37,14 @@ Open, download or delete a file.
 
 ## Maintenance Page details
 
-Shows and edits a local maintenance page.
+Allows to view/edit a local maintenance page's details.
 
 ### Name {#name}
 
 A label used to reference this file in other configuration screens. Must be unique among the
 maintenance pages.
 
-- **Values:** free text without the characters `/ \ < > | : & ( ) ; * ?`
+- **Values:** free text; the characters `/ \ < > | : & ( ) ; * ?` are not allowed
 - **Default:** none
 - **Required:** yes
 
@@ -61,6 +61,6 @@ The MIME content type served for this maintenance page.
 The maintenance page's content, edited in place. The content may contain
 [response variables](error-pages#response-variables).
 
-- **Values:** text of at most 1 MB. A `%` must start a response variable or be written as `%%`.
+- **Values:** text, at most 1 MB; a `%` must start a response variable or be written as `%%`
 - **Default:** none
 - **Required:** yes

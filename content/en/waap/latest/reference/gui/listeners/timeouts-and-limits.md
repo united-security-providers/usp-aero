@@ -5,15 +5,15 @@ weight: 30
 
 # Timeouts & Limits
 
-Timeout and limit settings of a listener. All of them are mandatory. A new listener starts with the
-defaults given below.
+Timeout and limit settings of a listener. All of them are mandatory: a listener always has a value
+for each, and creating a listener starts from the defaults given below.
 
 ## Timeouts
 
 ### Connection Acceptance Timeout {#connectionAcceptanceTimeout}
 
-How long the initial inspection of an incoming connection on the listener socket may take. This
-covers TLS/SNI and protocol detection, or HTTP protocol parsing. A connection that is not inspected in time is
+How long the initial inspection of an incoming connection on the listener socket may take - TLS/SNI
+and protocol detection, or HTTP protocol parsing. A connection that is not inspected in time is
 dropped. This happens before a virtual host has been selected, so the client receives no HTTP
 response.
 

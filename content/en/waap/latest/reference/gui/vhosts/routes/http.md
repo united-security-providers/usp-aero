@@ -8,9 +8,10 @@ weight: 20
 ## Allowed Methods {#allowedMethods}
 
 Defines the HTTP methods to allow. Requests with other HTTP methods are rejected with status code
-`405 Method Not Allowed`. The "Blocked Methods" list on the left holds the remaining
-[IANA HTTP Methods](https://www.iana.org/assignments/http-methods/http-methods.xhtml). The "Allowed
-Methods" list on the right holds the allowed ones. Move methods between the lists and save.
+`405 Method Not Allowed`. The list of available methods on the left shows all
+[IANA HTTP Methods](https://www.iana.org/assignments/http-methods/http-methods.xhtml). By default
+`GET`, `HEAD`, `OPTIONS` and `POST` are allowed, as shown in the list of selected methods on the
+right. Move methods left and right as desired and save.
 
 - **Values:** any of the IANA HTTP methods (e.g. `GET`, `HEAD`, `POST`, `PUT`, `PATCH`, `DELETE`,
   `OPTIONS`, `CONNECT`, `TRACE`, and the WebDAV/versioning methods)
@@ -37,6 +38,7 @@ are inactive and will be skipped for this route.
 
 - **Values:** `on` or `off`
 - **Default:** `off`
+- **Required:** yes
 
 ## Comments {#comments}
 

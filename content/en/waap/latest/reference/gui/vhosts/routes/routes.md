@@ -5,8 +5,8 @@ weight: 10
 
 # Routes
 
-A route matches part of the virtual host's incoming traffic by URI path and, optionally, request
-headers. It sends the matching requests to a backend.
+A route matches part of the virtual host's incoming traffic - by URI path and, optionally, request
+headers - and sends it to a backend.
 
 ## Routes list
 
@@ -24,14 +24,20 @@ The backend the route forwards matching requests to.
 
 Creates a new route and opens its Settings tab. A virtual host has up to 16 routes.
 
+- **Values:** button
+
 ### Edit {#edit-route}
 
 Opens the route for editing (or viewing, in read-only mode). Clicking anywhere in the row does the
 same.
 
+- **Values:** button
+
 ### Delete {#delete-route}
 
 Deletes the route, after confirmation.
+
+- **Values:** button
 
 ## Tab "Settings"
 
@@ -48,11 +54,11 @@ screens.
 ## Route Matching Rules
 
 Configure the rules that define when this route is used for an incoming request. Add a rule with the
-**+** button. At least one is required, up to 16 per route and up to 128 across all routes of the
+**+** button; at least one is required, up to 16 per route and up to 128 across all routes of the
 virtual host.
 
 Each rule always starts with one Path matcher, which cannot be removed. Header matchers can be added
-to a rule with the "Add Header matcher" button, up to 16 per rule. Header names must be unique within
+to a rule with the "Add Header matcher" button, up to 16 per rule; header names must be unique within
 a rule.
 
 ### Type {#type}
@@ -71,7 +77,7 @@ How the value below is compared against the request. A Path matcher offers `Path
 - `Exact` - the URI path, or the header value, must equal the matcher value exactly.
 - `Regex` - the URI path, or the header value, is matched with a regular expression.
 
-- **Values:** `Path Prefix`, `Exact` or `Regex` for a Path matcher, `Exact` or `Regex` for a Header
+- **Values:** `Path Prefix`, `Exact`, `Regex` for a Path matcher; `Exact`, `Regex` for a Header
   matcher
 - **Default:** `Path Prefix` for a rule's Path matcher, `Exact` for a newly added Header matcher
 - **Required:** yes

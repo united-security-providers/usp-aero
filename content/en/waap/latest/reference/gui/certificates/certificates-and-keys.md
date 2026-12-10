@@ -5,7 +5,8 @@ weight: 10
 
 # Certificates & Keys
 
-The certificates and keys used by virtual hosts and for TLS connections.
+Allows to configure the certificates and CA chains required for virtual hosts or to protect TLS
+connections.
 
 ## Tab "Certificates"
 
@@ -58,8 +59,8 @@ use.
 ## Upload Key/Certificate
 
 Drag and drop the certificate and/or key file (PKCS#12, PEM/DER format) into the predefined field or
-choose the file manually. The certificate must have the key usage flags "Digital Signature" and "Key
-Encipherment", and it must not be expired.
+choose the file manually. The certificate must set the following keyUsage flags: "Digital Signature"
+and "Key Encipherment". It must not be expired.
 
 ### Name {#name}
 

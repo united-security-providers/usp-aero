@@ -7,18 +7,18 @@ weight: 20
 
 The TLS tab lets you define TLS-related settings for the listener. Server certificates themselves
 are managed on [Certificates & Keys](../certificates/certificates-and-keys) and selected per virtual
-host. See [Virtual Hosts](../vhosts/virtual-hosts).
+host; see [Virtual Hosts](../vhosts/virtual-hosts).
 
 ## TLS Versions
 
-Select which TLS versions this listener accepts. A new listener accepts only TLS 1.3. See
+Select which TLS versions this listener accepts (a new listener accepts only TLS 1.3); see
 [TLS versions, ciphers and algorithms](../../tls-settings).
 
 ## Client Certificate Validation (mTLS)
 
 ### Client Certificate Validation (mTLS) {#clientCertificateValidationEnabled}
 
-Enables mutual TLS. The listener validates the client certificate presented during the TLS
+Enables mutual TLS: the listener validates the client certificate presented during the TLS
 handshake.
 
 - **Values:** `on` or `off`
@@ -87,7 +87,7 @@ If enabled, details of the validated client certificate are forwarded to the bac
 
 ## Customize supported Ciphers and Algorithms
 
-Overrides the default cipher suites, ECDH curves and signature algorithms for this listener. See
+Overrides the default cipher suites, ECDH curves and signature algorithms for this listener; see
 [TLS versions, ciphers and algorithms](../../tls-settings).
 
 ## Comment {#comments}

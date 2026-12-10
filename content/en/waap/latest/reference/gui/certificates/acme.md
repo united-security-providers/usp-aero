@@ -5,8 +5,10 @@ weight: 30
 
 # ACME providers
 
-This tab lists the configured ACME providers. A virtual host can use a provider instead of an
-uploaded certificate. Its certificate is then issued and renewed automatically.
+Here one or multiple ACME providers can be configured. Each configured provider can then be used /
+referenced in the setup of a virtual host, which lets that virtual host's certificate be issued and
+renewed automatically instead of being uploaded by hand. Click the "+" icon to add a new ACME
+provider to the list.
 
 ## List of ACME providers
 
@@ -76,7 +78,7 @@ against a forged endpoint, so use it only against a test server.
 ### Email address {#emailAddress}
 
 The address the provider sends notices to, such as warnings about a renewal that is not working. Use
-an address that is monitored. An expired certificate usually announces itself here first.
+an address that is monitored - an expired certificate usually announces itself here first.
 
 - **Values:** an e-mail address
 - **Default:** none
@@ -88,6 +90,7 @@ The key type requested for the issued certificate.
 
 - **Values:** `ECDSA P-256`, `ECDSA P-384`, `RSA 2048` or `RSA 4096`
 - **Default:** `ECDSA P-256`
+- **Required:** yes
 
 ## External Account Binding (EAB)
 

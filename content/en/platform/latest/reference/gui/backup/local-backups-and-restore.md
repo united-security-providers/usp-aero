@@ -9,13 +9,11 @@ weight: 30
 
 Creates a new backup archive of this USP Aero instance that can be downloaded directly.
 
-Unlike the automated backup jobs, it is not stored on the appliance.
+It will not be stored locally on the appliance in contrast to the automated backup jobs!
 
 ### Type {#type}
 
-The content of the backup. It is always a full backup, which also contains all private keys.
-
-- **Values:** `Full (incl. Keys)`
+- **Values:** `Full (incl. Keys)` - full backup which also contains all private keys.
 - **Default:** `Full (incl. Keys)`
 
 > [!NOTICE]
@@ -31,8 +29,6 @@ Lists the local backups produced by a backup job whose target is "Local" (see
 The date and time this backup was created.
 
 ### Type {#type-column}
-
-The content of the backup.
 
 - **Values:** `Full (incl. Keys)`
 

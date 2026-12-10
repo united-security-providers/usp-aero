@@ -41,7 +41,7 @@ Request Path Translation.
 
 The scheme to redirect to. Leave unset to keep the original request's scheme.
 
-- **Values:** `-` (keep original), `HTTP` or `HTTPS`
+- **Values:** `-` (keep original), `HTTP`, `HTTPS`
 - **Default:** `-`
 - **Required:** yes
 
@@ -67,7 +67,7 @@ How the Replacement Path is applied to the request path.
 - **Prefix** - Replaces only the matched prefix of the request path with the Replacement Path.
   Only offered when the route has exactly one path-prefix matching rule.
 
-- **Values:** `Full Path` or `Prefix`
+- **Values:** `Full Path`, `Prefix`
 - **Default:** `Full Path`
 - **Required:** yes
 

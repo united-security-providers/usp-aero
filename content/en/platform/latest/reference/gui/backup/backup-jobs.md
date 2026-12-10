@@ -27,7 +27,7 @@ The job's schedule, shown as configured.
 
 ### Type {#type-column}
 
-The content of the backup data produced by this job.
+Whether the backup data produced by this job includes the private key files.
 
 - **Values:** `Full (incl. Keys)`
 
@@ -50,7 +50,7 @@ configured settings. Only available for jobs with a remote target.
 
 ## Add Backup Job
 
-When adding a new backup job, specify the following.
+When adding a new backup job, specify the following:
 
 ### Name {#name}
 
@@ -61,9 +61,9 @@ The name (label) for this backup job.
 
 ### Target {#targetId}
 
-Specifies where to store the backup data. See [Backup targets](backup-targets) for how a target is
+Specifies where to store the backup data — see [Backup targets](backup-targets) for how a target is
 configured. Click the "+" icon to add a new target, the pencil icon to edit the selected one, or the
-key icon to show its SSH public key (see [Backup Host Public Key](backup-targets#sshPublicKey)). The
+key icon to show its SSH public key (see [Backup Host Public Key](backup-targets#sshPublicKey)); the
 key icon only appears once a remote target is selected.
 
 - **Values:** `Local`, or the name of a configured [backup target](backup-targets)
@@ -79,11 +79,11 @@ Defines the scheduling for this backup job in common cron syntax.
 
 ### Type {#type}
 
-Defines the content of the backup data. It is always a full backup, which also contains all private
-keys.
+Defines the content of the backup data.
 
-- **Values:** `Full (incl. Keys)`
+- **Values:** `Full (incl. Keys)` - full backup which also contains all private keys.
 - **Default:** `Full (incl. Keys)`
+- **Required:** yes
 
 > [!NOTICE]
 > Backups always contain the private keys. Store backup archives securely.
