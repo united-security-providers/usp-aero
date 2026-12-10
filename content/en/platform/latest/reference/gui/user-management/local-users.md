@@ -69,7 +69,8 @@ The e-mail address of the user.
 ### Role {#role}
 
 Select the role that the user should have. See
-[Roles and permissions](../../../concepts/roles-and-permissions) for what each role can do.
+[Roles and permissions](../../../concepts/roles-and-permissions) for what each role can do. The role
+of the built-in `admin` user cannot be changed.
 
 - **Values:** `Administrator`, `Viewer`.
 - **Required:** yes

@@ -102,14 +102,17 @@ The value the header is compared against. Must not contain control characters (e
 
 ## Maintenance Pages
 
-Serves a [local maintenance page](../local-files/maintenance-pages) on selected routes of this
+Serves [local maintenance pages](../local-files/maintenance-pages) on selected routes of this
 virtual host. Requests to these routes are answered directly by Aero WAAP and are not forwarded to the
 backend. See [Show a maintenance page](../../../application-integration/maintenance-page).
 
-### Active {#maintenancePageEnabled}
+Click "Add maintenance page" to add an entry. Several entries can be configured, but two active
+entries cannot serve the same route. While an active entry uses **All routes**, no other entry can be
+active.
 
-Turns the maintenance page on or off for this virtual host. The other settings are kept while it is
-off.
+### Active {#enabled}
+
+Turns the entry on or off. The other settings of the entry are kept while it is off.
 
 - **Values:** `on` (Active) or `off` (Inactive)
 - **Default:** `off`
@@ -121,16 +124,16 @@ from "Manage Maintenance Pages".
 
 - **Values:** one of the configured local maintenance pages
 - **Default:** none
-- **Required:** yes, if **Active** is on
+- **Required:** yes
 
 ### Routes {#routeIds}
 
 The routes of this virtual host on which the maintenance page is served. Not available while
-**All routes** is on. Deleting a route removes it from this list.
+**All routes** is on. Deleting a route removes it from this list. Without routes, the entry has no
+effect.
 
 - **Values:** one or more routes of this virtual host
 - **Default:** none
-- **Required:** yes, if **Active** is on and **All routes** is off
 
 ### All routes {#allRoutes}
 

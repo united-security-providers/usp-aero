@@ -11,7 +11,7 @@ host; see [Virtual Hosts](../vhosts/virtual-hosts).
 
 ## TLS Versions
 
-Select which TLS versions this listener accepts; see
+Select which TLS versions this listener accepts (a new listener accepts only TLS 1.3); see
 [TLS versions, ciphers and algorithms](../../tls-settings).
 
 ## Client Certificate Validation (mTLS)
@@ -28,8 +28,7 @@ handshake.
 
 The CA certificate used to validate client certificates presented during the TLS handshake.
 
-- **Values:** one of the uploaded CA certificates (see
-  [Certificates & Keys](../certificates/certificates-and-keys)), or not defined
+- **Values:** one of the uploaded [CA certificates](../certificates/ca-certificates), or not defined
 - **Default:** none
 
 ### Optional validation {#optionalValidation}
@@ -90,3 +89,10 @@ If enabled, details of the validated client certificate are forwarded to the bac
 
 Overrides the default cipher suites, ECDH curves and signature algorithms for this listener; see
 [TLS versions, ciphers and algorithms](../../tls-settings).
+
+## Comment {#comments}
+
+Free text about the listener's TLS settings. It is only shown in the configuration.
+
+- **Values:** text
+- **Default:** none

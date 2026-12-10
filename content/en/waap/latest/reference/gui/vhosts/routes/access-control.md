@@ -29,7 +29,7 @@ Selecting `Allow only listed IPs` and leaving the rules empty blocks every reque
 The screen requires at least one rule while access control is on.
 
 - **Values:** `Allow only listed IPs`, `Block listed IPs`
-- **Default:** none
+- **Default:** `Allow only listed IPs`
 - **Required:** yes
 
 ## Rules {#rules}
@@ -56,4 +56,11 @@ The address the rule matches.
 A short name identifying the rule in the list.
 
 - **Values:** free text
-- **Required:** yes
+- **Default:** none
+
+## Comments {#comments}
+
+Free text about the route's access control. It is only shown in the configuration.
+
+- **Values:** text
+- **Default:** none

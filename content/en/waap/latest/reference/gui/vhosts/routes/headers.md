@@ -29,7 +29,7 @@ the "Request" tab.
 Headers to always be allowed and passed through, regardless of the filter class.
 
 - **Values:** a list of HTTP header names - letters, digits and the characters
-  `!#$%&'*+.^_`|~-`, at most 256 characters each
+  `` !#$%&'*+.^_`|~- ``, at most 256 characters each
 - **Default:** none
 
 ### Explicitly Denied Headers {#deniedHeaders}
@@ -37,7 +37,7 @@ Headers to always be allowed and passed through, regardless of the filter class.
 Headers to always be blocked and removed, regardless of the filter class.
 
 - **Values:** a list of HTTP header names - letters, digits and the characters
-  `!#$%&'*+.^_`|~-`, at most 256 characters each
+  `` !#$%&'*+.^_`|~- ``, at most 256 characters each
 - **Default:** none
 
 ### Deny Headers by value {#denyPatterns}
@@ -45,7 +45,7 @@ Headers to always be blocked and removed, regardless of the filter class.
 Blocks a header based on its value rather than its name. Add a row with the **+** button.
 
 - **Header Name** - the header the pattern is matched against.
-  - **Values:** an HTTP header name - letters, digits and the characters `!#$%&'*+.^_`|~-`,
+  - **Values:** an HTTP header name - letters, digits and the characters `` !#$%&'*+.^_`|~- ``,
     at most 256 characters
   - **Required:** yes
 - **Value Pattern**
@@ -83,7 +83,7 @@ allowed per direction, and at most 16 per action.
 
 The name of the header to which the action refers.
 
-- **Values:** an HTTP header name - letters, digits and the characters `!#$%&'*+.^_`|~-`,
+- **Values:** an HTTP header name - letters, digits and the characters `` !#$%&'*+.^_`|~- ``,
   at most 256 characters
 - **Required:** yes
 
@@ -93,6 +93,10 @@ The value to be used in the action. Not shown, and not sent, when the action is 
 
 - **Values:** free text, at most 4096 characters
 - **Required:** yes, unless the action is `Remove`
+
+## Cookie Manipulation
+
+Adds, overwrites or removes cookies, and changes cookie attributes. See [Cookies](cookies).
 
 ## Security Headers
 
@@ -190,7 +194,7 @@ The HTTP methods allowed for cross-origin requests. Press Enter to add a value.
 The request headers the browser is allowed to send. Press Enter to add a value.
 
 - **Values:** a list of HTTP header names - letters, digits and the characters
-  `!#$%&'*+.^_`|~-`, at most 256 characters each, up to 256 entries
+  `` !#$%&'*+.^_`|~- ``, at most 256 characters each, up to 256 entries
 - **Default:** none
 
 #### Expose Headers {#exposeHeaders}
@@ -198,7 +202,7 @@ The request headers the browser is allowed to send. Press Enter to add a value.
 The response headers made readable to browser scripts. Press Enter to add a value.
 
 - **Values:** a list of HTTP header names - letters, digits and the characters
-  `!#$%&'*+.^_`|~-`, at most 256 characters each, up to 256 entries
+  `` !#$%&'*+.^_`|~- ``, at most 256 characters each, up to 256 entries
 - **Default:** none
 
 #### Allow credentials {#allowCredentials}
@@ -217,3 +221,9 @@ How long the browser may cache the result of a preflight request.
 - **Default:** none
 - **Required:** yes, while CORS is enabled
 
+## Comments {#comments}
+
+Free text about the route's header settings. It is only shown in the configuration.
+
+- **Values:** text
+- **Default:** none

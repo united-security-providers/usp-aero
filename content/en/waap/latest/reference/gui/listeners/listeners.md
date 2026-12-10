@@ -52,7 +52,7 @@ listener is not possible while it still has virtual hosts assigned to it.
 
 ### Add Listener {#addListenerButton}
 
-Creates a new listener.
+Creates a new listener. Up to 32 listeners can be configured.
 
 ## Tab "Settings"
 
@@ -113,11 +113,11 @@ Allows to set or overwrite the value of the HTTP `Server` response header sent b
 
 ### Custom Server header {#customServerHeader}
 
-The value sent as the `Server` HTTP response header. When "Overwrite Server header" is switched on,
-this defaults to `AeroWAAP`.
+The value sent as the `Server` HTTP response header. Only shown while "Overwrite Server header" is
+on.
 
 - **Values:** text of at most 4096 characters
-- **Default:** none
+- **Default:** `AeroWAAP`
 
 ### Header based Client IP detection {#headerBasedClientIpDetection}
 
@@ -157,3 +157,10 @@ The name of the HTTP header that carries the client's real IP address.
 Shows the virtual hosts currently assigned to this listener, and lets you add another one. Virtual
 hosts can only be added once the listener itself has been created; see
 [Virtual Hosts](../vhosts/virtual-hosts).
+
+## Comment {#comments}
+
+Free text about the listener. It is only shown in the configuration.
+
+- **Values:** text
+- **Default:** none

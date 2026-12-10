@@ -26,7 +26,8 @@ The listener port of the container registry.
 
 ### TLS {#tlsEnabled}
 
-Use this to enable TLS for the connection to the container registry.
+Use this to enable TLS for the connection to the container registry. The two settings below are only
+shown while it is on.
 
 - **Values:** `on` or `off`
 - **Default:** `off`
@@ -42,8 +43,8 @@ special cases when the registry may be using a self-signed or test certificate.
 ### Trusted CA Certificate {#trustedCaCertificateId}
 
 Unless server certificate validation has been disabled, a CA certificate must be selected here which
-will be used to validate the container registry server certificate. Add CA certificates on the
-[Certificates](certificates) screen.
+will be used to validate the container registry server certificate. Only shown while server
+certificate validation is on. Add CA certificates on the [Certificates](certificates) screen.
 
 - **Values:** one of the CA certificates uploaded on the [Certificates](certificates) screen
 
@@ -56,7 +57,7 @@ The username to use to authenticate against the container registry.
 
 ### Password {#password}
 
-The password to use to authenticate against the container registry.
+The password to use to authenticate against the container registry. Not shown in read-only mode.
 
 - **Values:** free text, at most 255 characters
 - **Required:** no

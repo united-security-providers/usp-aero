@@ -22,7 +22,7 @@ The backend the route forwards matching requests to.
 
 ### Add Route {#add-route}
 
-Creates a new route and opens its Settings tab.
+Creates a new route and opens its Settings tab. A virtual host has up to 16 routes.
 
 - **Values:** button
 
@@ -46,8 +46,8 @@ Deletes the route, after confirmation.
 Configure a name for the route. This is a label used to reference this route in other configuration
 screens.
 
-- **Values:** free text. Use only letters, digits, hyphens, dots (`.`) and spaces; must start and
-  end with a letter or digit, at most 253 characters. Must be unique among the virtual host's routes.
+- **Values:** text of at most 253 characters, written as one or more dot-separated labels of letters,
+  digits, spaces and hyphens. Must be unique among the virtual host's routes.
 - **Default:** none
 - **Required:** yes
 
@@ -112,3 +112,9 @@ both redirect and forward to a backend.
 - **Values:** one of the configured backends
 - **Default:** none
 
+## Comments {#comments}
+
+Free text about the route. It is only shown in the configuration.
+
+- **Values:** text
+- **Default:** none

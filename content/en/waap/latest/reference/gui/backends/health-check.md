@@ -85,3 +85,10 @@ The HTTP response status considered healthy.
 
 - **Values:** a whole number, `100`–`599`
 - **Default:** `200`
+
+## Comments {#comments}
+
+Free text about the health check. It is only shown in the configuration.
+
+- **Values:** text
+- **Default:** none

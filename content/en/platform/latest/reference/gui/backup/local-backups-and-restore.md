@@ -30,7 +30,7 @@ The date and time this backup was created.
 
 ### Type {#type-column}
 
-- **Values:** `Full (incl. Keys)`, `Full (no Keys)`
+- **Values:** `Full (incl. Keys)`
 
 ### File size {#fileSize}
 
@@ -52,6 +52,12 @@ Permanently deletes this local backup.
 
 Restores this USP Aero instance from a backup archive. Drag and drop the backup file into the
 predefined field or choose the file manually, then confirm the restore.
+
+If the backup does not match the installed components, the dialog lists the differences before it
+restores. A component may be installed but missing in the backup, or be backed up in a different
+version than the installed one. The table shows the backup version and the installed version of each
+such component. "Restore Anyway" restores the backup regardless. Otherwise adjust the installed
+components on the [Components](../components) screen first.
 
 ### Backup file {#file}
 

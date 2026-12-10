@@ -10,6 +10,36 @@ referenced in the setup of a virtual host, which lets that virtual host's certif
 renewed automatically instead of being uploaded by hand. Click the "+" icon to add a new ACME
 provider to the list.
 
+## List of ACME providers
+
+### Name {#name-column}
+
+The provider's name.
+
+### CA URL {#caUrl-column}
+
+The provider's [Certificate Authority URL](#certificateAuthorityUrl).
+
+### Email {#email-column}
+
+The provider's [Email address](#emailAddress).
+
+### EAB {#eab-column}
+
+Whether [External Account Binding](#eabKeyId) credentials are set.
+
+### Key Type {#keyType-column}
+
+The provider's [Key Type](#keyType).
+
+### Actions {#actions}
+
+Open a provider ("Edit" or, in read-only mode, "Details"), or delete it.
+
+### Create ACME Provider {#create-provider}
+
+The "+" icon opens the dialog to add a provider.
+
 ## Create ACME Provider
 
 ### Name {#name}
@@ -58,8 +88,8 @@ an address that is monitored - an expired certificate usually announces itself h
 
 The key type requested for the issued certificate.
 
-- **Values:** one of the key types offered by the system
-- **Default:** none
+- **Values:** `ECDSA P-256`, `ECDSA P-384`, `RSA 2048` or `RSA 4096`
+- **Default:** `ECDSA P-256`
 - **Required:** yes
 
 ## External Account Binding (EAB)
@@ -75,7 +105,7 @@ The account identifier issued by the provider.
 - **Values:** free text
 - **Default:** none
 
-### HMAC key {#eabHmacKey}
+### HMAC Key {#eabHmacKey}
 
 The key used to authenticate this client against the ACME server.
 

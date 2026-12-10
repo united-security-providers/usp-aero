@@ -49,8 +49,7 @@ below.
 The maximum size of the response body that will be inspected. A response with a larger body is not
 delivered and the client receives status code `500` instead.
 
-- **Values:** a number followed by a unit - `B`, `KB`, `MB`, `GB` or `TB` (e.g. `10MB`) - from 1 KB
-  up to 1 GB
+- **Values:** a [quantity](../../value-types#quantity) from 1 byte up to `1Gi`, for example `10Mi`
 - **Default:** none
 
 ### Debug Log Level {#debugLogLevel}
@@ -84,7 +83,7 @@ in a higher tuning effort!
 | Paranoia Level | Description                                                                                |
 |----------------|--------------------------------------------------------------------------------------------|
 | `1`(default)   | Baseline applicable to all services                                                        |
-| `2`            | Extended baseline for application handling a lot of user inputs. Tuneing will be required. |
+| `2`            | Extended baseline for application handling a lot of user inputs. Tuning will be required.  |
 | `3`            | High security requirement, similar to Online banking. Expect many false positives!         |
 | `4`            | Highest security requirement for the cost of tuning a tremendous amount of false positive  |
 
@@ -450,3 +449,10 @@ Free-text notes stored with the exception. They have no effect on request proces
 #### Last Edited {#lastEdited-header-validation}
 
 When the exception was last saved. Set automatically; not editable.
+
+## Comment {#comments}
+
+Free text about the virtual host's rule engine settings. It is only shown in the configuration.
+
+- **Values:** text
+- **Default:** none

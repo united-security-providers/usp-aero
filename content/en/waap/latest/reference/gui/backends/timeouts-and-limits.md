@@ -18,6 +18,7 @@ is used, the TLS handshake. An attempt that is not complete when this expires is
 
 - **Values:** [duration](../../value-types#duration)
 - **Default:** `10s`
+- **Required:** yes
 
 ### Connection Idle Timeout {#connectionIdleTimeout}
 
@@ -27,6 +28,7 @@ request is in flight at that moment, this is not visible to a client.
 
 - **Values:** [duration](../../value-types#duration)
 - **Default:** `60s`
+- **Required:** yes
 
 ## Circuit Breaking
 
@@ -44,6 +46,7 @@ The maximum number of connections established to this backend at the same time.
 
 - **Values:** a whole number of 1 or more
 - **Default:** `10240`
+- **Required:** yes
 
 ### Maximum HTTP Pending Requests {#maxPendingRequests}
 
@@ -52,6 +55,7 @@ available. Once the queue is full, further requests are rejected instead of bein
 
 - **Values:** a whole number of 1 or more
 - **Default:** `10240`
+- **Required:** yes
 
 ### Maximum Parallel Requests {#maxParallelRequests}
 
@@ -60,3 +64,11 @@ sent and are waiting for a response.
 
 - **Values:** a whole number of 1 or more
 - **Default:** `10240`
+- **Required:** yes
+
+## Comments {#comments}
+
+Free text about the backend's timeouts and limits. It is only shown in the configuration.
+
+- **Values:** text
+- **Default:** none
