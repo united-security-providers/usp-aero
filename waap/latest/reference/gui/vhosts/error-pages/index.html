@@ -469,9 +469,11 @@ original status code.</p>
 <li><strong>Default:</strong> none</li>
 </ul>
 <h3 id="additional-header-condition">Additional Header Condition</h3>
-<p>Optionally restricts an entry to responses matching one or more response headers, using an Equals,
-Contains, Starts With, Ends With or Regex match. Add up to 16 conditions per entry with the
-&quot;Add condition&quot; button. An entry only applies if all of its conditions match.</p>
+<p>Optionally restricts an entry to requests or responses matching one or more headers, using an Equals,
+Contains, Starts With, Ends With or Regex match. Each condition matches a request header or a response
+header, set by its <a href="#type">Type</a>
+. Add up to 16 conditions per entry with the &quot;Add condition&quot; button.
+An entry only applies if all of its conditions match.</p>
 <h4 id="headerConditionEnabled">Additional Header Condition</h4>
 <p>Turns the header condition on for this entry. Turning it off clears the conditions you have entered.</p>
 <ul>
@@ -479,9 +481,10 @@ Contains, Starts With, Ends With or Regex match. Add up to 16 conditions per ent
 <li><strong>Default:</strong> <code>off</code></li>
 </ul>
 <h4 id="type">Type</h4>
-<p>The source of the header to match.</p>
+<p>The source of the header to match. <code>Request</code> matches a header of the incoming client request.
+<code>Response</code> matches a header of the backend's response.</p>
 <ul>
-<li><strong>Values:</strong> <code>Response</code></li>
+<li><strong>Values:</strong> <code>Response</code>, <code>Request</code></li>
 <li><strong>Default:</strong> <code>Response</code></li>
 <li><strong>Required:</strong> yes</li>
 </ul>
@@ -511,8 +514,9 @@ Contains, Starts With, Ends With or Regex match. Add up to 16 conditions per ent
 <ul>
 <li>Two entries whose statuses overlap must have different header conditions. Statuses overlap if they
 are equal, or if one is a status class and the other a code of the same class (for example <code>5xx</code> and
-<code>503</code>). An entry without header conditions counts as one condition set, so two such entries must not
-overlap.</li>
+<code>503</code>). A condition's <strong>Type</strong>, <strong>Name</strong>, <strong>Match Type</strong> and <strong>Value</strong> together identify it, so two
+entries whose conditions differ only in <strong>Type</strong> (one <code>Request</code>, one <code>Response</code>) do not conflict. An
+entry without header conditions counts as one condition set, so two such entries must not overlap.</li>
 <li>Entries with header conditions are checked before entries without, whatever their order in the
 list. The first matching entry is served.</li>
 <li>On routes with an active <a href="#maintenance-pages">maintenance page</a>

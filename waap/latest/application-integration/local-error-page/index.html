@@ -363,6 +363,10 @@
   <a href="#replace-html-error-pages-only-keep-api-errors">Replace HTML error pages only, keep API errors</a>
 </li>
 
+      <li>
+  <a href="#pick-the-error-page-from-what-the-client-asked-for">Pick the error page from what the client asked for</a>
+</li>
+
   </ul>
 </li>
 
@@ -438,8 +442,8 @@ example <code>text/html</code> for a browser application or <code>application/js
 .</li>
 <li>Optionally restrict the entry with an
 <a href="/usp-aero/waap/latest/reference/gui/vhosts/error-pages/#headerConditionEnabled">Additional Header Condition</a>
-, for example to replace
-only HTML responses.</li>
+ on a request or response
+header, for example to replace only HTML responses, or only requests from API clients.</li>
 <li>Save, then <a href="/usp-aero/platform/latest/concepts/configuration-lifecycle/">create a revision and deploy it</a>
  to apply
 the change.</li>
@@ -613,6 +617,95 @@ need. Add a header condition so that only HTML responses are replaced:</p>
 </div><p>Entries with header conditions are checked first, so you can add a second <code>5xx</code> entry without a condition, with a
 JSON page, for all other responses. See <a href="/usp-aero/waap/latest/reference/gui/vhosts/error-pages/#which-entry-applies">Which entry applies</a>
 .</p>
+<h3 id="pick-the-error-page-from-what-the-client-asked-for">Pick the error page from what the client asked for</h3>
+<p>The backend's error response may not carry a <code>Content-Type</code> that tells HTML and JSON apart, especially when the
+backend fails early. Matching the request's <code>Accept</code> header makes the decision depend on what the client asked for.</p>
+<div class="usp-table">
+  <table>
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Response Status</td>
+      <td><code>5xx</code></td>
+    </tr>
+    <tr>
+      <td>Local Error Page</td>
+      <td><code>error.json</code></td>
+    </tr>
+    <tr>
+      <td>Additional Header Condition</td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td>Type</td>
+      <td><code>Request</code></td>
+    </tr>
+    <tr>
+      <td>Name</td>
+      <td><code>Accept</code></td>
+    </tr>
+    <tr>
+      <td>Match Type</td>
+      <td><code>Contains</code></td>
+    </tr>
+    <tr>
+      <td>Value</td>
+      <td><code>application/json</code></td>
+    </tr>
+  </tbody>
+</table>
+  <button type="button" class="usp-table__expand" popovertarget="usp-zoom-table-2" aria-label="Expand table">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm16 0v6h-6v-2h4v-4h2z"/></svg>
+  </button>
+  <div id="usp-zoom-table-2" class="usp-lightbox" popover data-pagefind-ignore>
+    <button type="button" class="usp-lightbox__close" popovertarget="usp-zoom-table-2" popovertargetaction="hide" aria-label="Close">&times;</button>
+    <table>
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Response Status</td>
+      <td><code>5xx</code></td>
+    </tr>
+    <tr>
+      <td>Local Error Page</td>
+      <td><code>error.json</code></td>
+    </tr>
+    <tr>
+      <td>Additional Header Condition</td>
+      <td>on</td>
+    </tr>
+    <tr>
+      <td>Type</td>
+      <td><code>Request</code></td>
+    </tr>
+    <tr>
+      <td>Name</td>
+      <td><code>Accept</code></td>
+    </tr>
+    <tr>
+      <td>Match Type</td>
+      <td><code>Contains</code></td>
+    </tr>
+    <tr>
+      <td>Value</td>
+      <td><code>application/json</code></td>
+    </tr>
+  </tbody>
+</table>
+  </div>
+</div><p>Add a second <code>5xx</code> entry without a condition, serving the HTML page, for every other client. A request condition and
+a response condition never collide, so one entry can also carry both when a page should match the request and the
+response at the same time.</p>
 <h2 id="good-to-know">Good to know</h2>
 <ul>
 <li><strong>Only the listed status codes are replaced.</strong> Error pages can be configured for <code>400</code>, <code>401</code>, <code>403</code>, <code>404</code>, <code>405</code>,

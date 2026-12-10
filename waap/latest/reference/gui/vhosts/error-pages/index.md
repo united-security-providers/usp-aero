@@ -43,9 +43,10 @@ original status code.
 
 ### Additional Header Condition
 
-Optionally restricts an entry to responses matching one or more response headers, using an Equals,
-Contains, Starts With, Ends With or Regex match. Add up to 16 conditions per entry with the
-"Add condition" button. An entry only applies if all of its conditions match.
+Optionally restricts an entry to requests or responses matching one or more headers, using an Equals,
+Contains, Starts With, Ends With or Regex match. Each condition matches a request header or a response
+header, set by its [Type](#type). Add up to 16 conditions per entry with the "Add condition" button.
+An entry only applies if all of its conditions match.
 
 #### Additional Header Condition {#headerConditionEnabled}
 
@@ -56,9 +57,10 @@ Turns the header condition on for this entry. Turning it off clears the conditio
 
 #### Type {#type}
 
-The source of the header to match.
+The source of the header to match. `Request` matches a header of the incoming client request.
+`Response` matches a header of the backend's response.
 
-- **Values:** `Response`
+- **Values:** `Response`, `Request`
 - **Default:** `Response`
 - **Required:** yes
 
@@ -91,8 +93,9 @@ The value the header is compared against. Must not contain control characters (e
 
 - Two entries whose statuses overlap must have different header conditions. Statuses overlap if they
   are equal, or if one is a status class and the other a code of the same class (for example `5xx` and
-  `503`). An entry without header conditions counts as one condition set, so two such entries must not
-  overlap.
+  `503`). A condition's **Type**, **Name**, **Match Type** and **Value** together identify it, so two
+  entries whose conditions differ only in **Type** (one `Request`, one `Response`) do not conflict. An
+  entry without header conditions counts as one condition set, so two such entries must not overlap.
 - Entries with header conditions are checked before entries without, whatever their order in the
   list. The first matching entry is served.
 - On routes with an active [maintenance page](#maintenance-pages), no error page is served.
