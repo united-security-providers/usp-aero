@@ -54,8 +54,10 @@ The name is a label for the backend, just visible in the configuration.
 
 A backend endpoint consists of an IP address and port, as well as an optional host header value.
 IPv4 and IPv6 are supported (given matching network interface configuration). More than one endpoint
-can be added by clicking the "+" icon, up to 256, and at least one is required. The endpoints of one
-backend are either all IP addresses or all hostnames. The [Load Balancer](#loadBalancer) and
+can be added by clicking the "+" icon, up to 256, and at least one is required.
+The endpoints of one backend are either all IP addresses or all hostnames.
+If multiple endpoints are configured for the backend, various types of load-balancing can be enabled for them (see below).
+can be added by clicking the "+" icon, up to 256. The [Load Balancer](#loadBalancer) and
 [Backend Stickiness](#stickinessEnabled) settings are only shown when the backend has more than one
 endpoint.
 
