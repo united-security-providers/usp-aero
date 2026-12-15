@@ -1,16 +1,17 @@
 ---
-title: "Error Pages & Maintenance Pages"
+title: "Error Pages, Maintenance Pages & Lua Scripts"
 weight: 50
 ---
 
-# Error Pages & Maintenance Pages
+# Error Pages, Maintenance Pages & Lua Scripts
 
-The virtual host's "Error Pages & Maintenance Pages" tab has two sections:
+The virtual host's "Error Pages, Maintenance Pages & Lua Scripts" tab has three sections:
 
 - [Error Pages](#error-pages): serve a local error page instead of the backend's response when the
   response has a given status code.
 - [Maintenance Pages](#maintenance-pages): serve a local maintenance page on selected routes without
   forwarding the request to the backend.
+- [Lua Scripts](#lua-scripts): run Lua scripts on the requests and responses of this virtual host.
 
 ## Error Pages
 
@@ -147,3 +148,33 @@ The HTTP status code sent to the client together with the maintenance page.
 - **Values:** a number between `100` and `599`
 - **Default:** `503`
 - **Required:** yes
+
+## Lua Scripts
+
+Assigns [Lua scripts](../local-files/lua-scripts) to this virtual host. Each assigned script runs for
+every request the virtual host handles; individual routes can assign further scripts on their own
+[Lua Scripts](routes/lua-scripts) tab. Click "Add lua script" to add an entry, and "Manage Lua
+Scripts" to edit the available scripts.
+
+### Lua Script {#localLuaScriptId}
+
+The [Lua script](../local-files/lua-scripts) to run.
+
+- **Values:** one of the configured Lua scripts
+- **Default:** none
+- **Required:** yes
+
+### Execution Order {#executionOrder}
+
+When the script runs relative to the [rule engine](rule-engine):
+
+- **First** runs the script *before* the rule engine, so the rule engine inspects whatever the script
+  changed.
+- **Last** runs the script *after* the rule engine, so the script's changes are not inspected.
+
+- **Values:** `First`, `Last`
+- **Default:** `First`
+- **Required:** yes
+
+The same script may be assigned more than once only with a different execution order; assigning it
+twice with the same order is rejected.
