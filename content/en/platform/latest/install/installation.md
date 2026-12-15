@@ -20,6 +20,10 @@ and the USP container registry[^1] can be reached, the installation
 will be very straightforward, otherwise you require to configure the networking during the installation manually
 using the [console menu](../reference/console.md) - see details below in chapter [Without DHCP / DNS](#without-dhcp--dns).
 
+> [!IMPORTANT]
+> Before you start, check the [Network requirements](requirements#network). If the appliance must not access the
+> internet, set up [your own registry](own-registry) first.
+
 1) Provide the installer ISO-image to the system and boot from it.
 
    ![Console window during boot / setup](../assets/images-console/1_installer_boot.png)
@@ -68,6 +72,9 @@ trigger the bootstrapping process of the USP base platform.
    * DNS servers: add nameserver IP address and optionally search-domains
    * Select `OK` to save settings
    * Select `Back` and then `Quit` to leave the Network Manager TUI.
+   > [!NOTICE]
+   > Interfaces configured here are replaced by the configuration of the first-time setup wizard, where only the
+   > Management interface is configured.
 3) Validate if the container registry is accessible:
    * Type `T`
    * It should show a list of container tags, including the tag you have selected. Otherwise, the connection to the
@@ -77,6 +84,7 @@ trigger the bootstrapping process of the USP base platform.
    * Type `B` and confirm with `y`
 
 The system will reboot automatically. Afterward, the [first-time setup wizard](firsttimewizard)  UI will become
-available on all configured network interfaces to finalize the installation.
+available on all configured network interfaces to finalize the installation. Until it is up, the browser may show
+`404` - see [Troubleshooting](troubleshooting#http-404).
 
 [^1]: USP Container registry is available at `uspregistry.azurecr.io` using https.
