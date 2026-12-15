@@ -22,6 +22,10 @@ screen involved, in order. For what an individual setting means, see the
 * [Live Log](logging/live-log)
 * [Forward logs to a remote system](logging/remote-log)
 
+## API access
+
+* [Access the management API](api/access-the-management-api)
+
 ## High Availability
 
 * [Set up an HA Cluster](ha/set-up-an-ha-cluster)
@@ -42,6 +46,7 @@ screen involved, in order. For what an individual setting means, see the
 - [Restore from backup](https://docs.united-security-providers.ch/usp-aero/platform/latest/operations/backup/restore-from-backup/index.md)
 - [Live Log](https://docs.united-security-providers.ch/usp-aero/platform/latest/operations/logging/live-log/index.md)
 - [Forward logs to remote System](https://docs.united-security-providers.ch/usp-aero/platform/latest/operations/logging/remote-log/index.md)
+- [Access the management API](https://docs.united-security-providers.ch/usp-aero/platform/latest/operations/api/access-the-management-api/index.md)
 - [Set up an HA Cluster](https://docs.united-security-providers.ch/usp-aero/platform/latest/operations/ha/set-up-an-ha-cluster/index.md)
 - [Adding and Removing Cluster Nodes](https://docs.united-security-providers.ch/usp-aero/platform/latest/operations/ha/add-remove-nodes/index.md)
 - [Synchronizing Configuration in a HA Cluster](https://docs.united-security-providers.ch/usp-aero/platform/latest/operations/ha/config-synchronization/index.md)

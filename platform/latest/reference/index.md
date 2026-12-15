@@ -30,6 +30,7 @@ task, see the [Operations guides](../operations/).
 - [High Availability status](https://docs.united-security-providers.ch/usp-aero/platform/latest/reference/gui/system-management/high-availability/index.md)
 - [Components](https://docs.united-security-providers.ch/usp-aero/platform/latest/reference/gui/components/index.md)
 - [Local Users](https://docs.united-security-providers.ch/usp-aero/platform/latest/reference/gui/user-management/local-users/index.md)
+- [API Clients](https://docs.united-security-providers.ch/usp-aero/platform/latest/reference/gui/user-management/api-clients/index.md)
 - [User profile and password](https://docs.united-security-providers.ch/usp-aero/platform/latest/reference/gui/user-management/user-profile/index.md)
 - [Backup jobs](https://docs.united-security-providers.ch/usp-aero/platform/latest/reference/gui/backup/backup-jobs/index.md)
 - [Backup targets](https://docs.united-security-providers.ch/usp-aero/platform/latest/reference/gui/backup/backup-targets/index.md)

@@ -179,6 +179,18 @@
   <details>
     <summary class="usp-nav__label">
       <svg class="usp-nav__caret" viewBox="7 10 10 5" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
+      <span>API Access</span>
+    </summary>
+    <ul>
+        
+<li><a href="/usp-aero/platform/latest/operations/api/access-the-management-api/">Access the management API</a></li>
+    </ul>
+  </details>
+</li>
+        <li class="usp-nav__section">
+  <details>
+    <summary class="usp-nav__label">
+      <svg class="usp-nav__caret" viewBox="7 10 10 5" aria-hidden="true"><path d="M7 10l5 5 5-5z"/></svg>
       <span>High Availability</span>
     </summary>
     <ul>
@@ -287,6 +299,8 @@
         
 <li><a href="/usp-aero/platform/latest/reference/gui/user-management/local-users/">Local Users</a></li>
         
+<li><a href="/usp-aero/platform/latest/reference/gui/user-management/api-clients/">API Clients</a></li>
+        
 <li><a href="/usp-aero/platform/latest/reference/gui/user-management/user-profile/">User profile and password</a></li>
     </ul>
   </details>
@@ -342,6 +356,10 @@
   </ul>
 </li>
 
+      <li>
+  <a href="#api-clients">API clients</a>
+</li>
+
   </ul>
 </nav>
       <main class="usp-content">
@@ -356,12 +374,24 @@
 </nav>
 <article class="usp-prose" data-pagefind-filter="docset:platform/latest">
   <h1 id="roles-and-permissions">Roles and permissions</h1>
-<p>A local user, or a user authenticated through an identity provider, is assigned one of the following
-roles:</p>
+<p>A local user, a user authenticated through an identity provider, or an
+<a href="/usp-aero/platform/latest/reference/gui/user-management/api-clients/">API client</a>
+ is assigned one of the following roles:</p>
 <h3 id="administrator">Administrator</h3>
 <p>Can edit and deploy the configuration, can add or remove components, can install updates and manage local users.</p>
 <h3 id="viewer">Viewer</h3>
 <p>Can only view the configuration but not make any changes.</p>
+<h2 id="api-clients">API clients</h2>
+<p>An API client has the same permissions as a user with the same role, with these exceptions:</p>
+<ul>
+<li>It has no user profile and can't change a password.</li>
+<li>It can list the API clients, but it can't create, change or delete them, or regenerate their
+secrets. Only people can manage API clients. A client with the role <code>Administrator</code> can still manage
+local users.</li>
+</ul>
+<p>Every change an API client makes is logged with its client ID, for example <code>ci-pipeline (API client)</code>.
+See <a href="/usp-aero/platform/latest/operations/api/access-the-management-api/">Access the management API</a>
+.</p>
 
 
         </article>
