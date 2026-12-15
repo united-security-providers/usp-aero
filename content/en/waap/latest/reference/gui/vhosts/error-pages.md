@@ -147,3 +147,37 @@ The HTTP status code sent to the client together with the maintenance page.
 - **Values:** a number between `100` and `599`
 - **Default:** `503`
 - **Required:** yes
+
+### Scheduled {#scheduled}
+
+Limits the maintenance page to a time window. While on, the page is served only between **Start** and
+**End**. While off, it is served whenever **Active** is on.
+
+- **Values:** `on` or `off`
+- **Default:** `off`
+
+### Start {#from}
+
+The start of the maintenance window. Shown only while **Scheduled** is on. The time is read in the
+time zone of the browser used to enter it.
+
+- **Values:** a date and time as `YYYY-MM-DD HH:mm` (24-hour)
+- **Default:** none
+- **Required:** yes, when **Scheduled** is on
+
+### End {#until}
+
+The end of the maintenance window. Shown only while **Scheduled** is on. Must be after **Start**.
+
+- **Values:** a date and time as `YYYY-MM-DD HH:mm` (24-hour)
+- **Default:** none
+- **Required:** yes, when **Scheduled** is on
+
+### Custom message {#customMessage}
+
+A message shown on the maintenance page. It appears where the selected
+[maintenance page](#localMaintenancePageId) includes a placeholder for it. A page without such a
+placeholder ignores the message.
+
+- **Values:** free text, up to 2000 characters
+- **Default:** none
