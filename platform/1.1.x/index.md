@@ -19,9 +19,11 @@ independent of which release was originally installed.
 ## Pages
 
 - [Aero Platform Release Notes](https://docs.united-security-providers.ch/usp-aero/platform/1.1.x/aero-platform-releasenotes/index.md)
-- [System Requirements](https://docs.united-security-providers.ch/usp-aero/platform/1.1.x/install/requirements/index.md)
+- [Requirements](https://docs.united-security-providers.ch/usp-aero/platform/1.1.x/install/requirements/index.md)
 - [Installing from ISO](https://docs.united-security-providers.ch/usp-aero/platform/1.1.x/install/installation/index.md)
+- [Use Your Own Registry](https://docs.united-security-providers.ch/usp-aero/platform/1.1.x/install/own-registry/index.md)
 - [First-time setup wizard](https://docs.united-security-providers.ch/usp-aero/platform/1.1.x/install/firsttimewizard/index.md)
+- [Troubleshooting the Installation](https://docs.united-security-providers.ch/usp-aero/platform/1.1.x/install/troubleshooting/index.md)
 - [Management GUI overview](https://docs.united-security-providers.ch/usp-aero/platform/1.1.x/concepts/gui-overview/index.md)
 - [Configuration lifecycle](https://docs.united-security-providers.ch/usp-aero/platform/1.1.x/concepts/configuration-lifecycle/index.md)
 - [Roles and permissions](https://docs.united-security-providers.ch/usp-aero/platform/1.1.x/concepts/roles-and-permissions/index.md)

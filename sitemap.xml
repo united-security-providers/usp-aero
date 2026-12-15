@@ -310,6 +310,12 @@
     <loc>https://docs.united-security-providers.ch/usp-aero/waap/latest/application-integration/tls/replace-a-certificate/</loc>
   </url>
   <url>
+    <loc>https://docs.united-security-providers.ch/usp-aero/platform/1.1.x/install/requirements/</loc>
+  </url>
+  <url>
+    <loc>https://docs.united-security-providers.ch/usp-aero/platform/latest/install/requirements/</loc>
+  </url>
+  <url>
     <loc>https://docs.united-security-providers.ch/usp-aero/platform/1.0.x/operations/backup/restore-from-backup/</loc>
   </url>
   <url>
@@ -320,12 +326,6 @@
   </url>
   <url>
     <loc>https://docs.united-security-providers.ch/usp-aero/platform/1.0.x/install/requirements/</loc>
-  </url>
-  <url>
-    <loc>https://docs.united-security-providers.ch/usp-aero/platform/1.1.x/install/requirements/</loc>
-  </url>
-  <url>
-    <loc>https://docs.united-security-providers.ch/usp-aero/platform/latest/install/requirements/</loc>
   </url>
   <url>
     <loc>https://docs.united-security-providers.ch/usp-aero/waap/1.0.x/reference/gui/listeners/tls/</loc>
@@ -724,6 +724,12 @@
     <loc>https://docs.united-security-providers.ch/usp-aero/waap/latest/application-integration/translation/</loc>
   </url>
   <url>
+    <loc>https://docs.united-security-providers.ch/usp-aero/platform/1.1.x/install/own-registry/</loc>
+  </url>
+  <url>
+    <loc>https://docs.united-security-providers.ch/usp-aero/platform/latest/install/own-registry/</loc>
+  </url>
+  <url>
     <loc>https://docs.united-security-providers.ch/usp-aero/waap/1.0.x/application-integration/tls/backend-tls/</loc>
   </url>
   <url>
@@ -839,6 +845,12 @@
   </url>
   <url>
     <loc>https://docs.united-security-providers.ch/usp-aero/platform/latest/reference/validation-errors/</loc>
+  </url>
+  <url>
+    <loc>https://docs.united-security-providers.ch/usp-aero/platform/1.1.x/install/troubleshooting/</loc>
+  </url>
+  <url>
+    <loc>https://docs.united-security-providers.ch/usp-aero/platform/latest/install/troubleshooting/</loc>
   </url>
   <url>
     <loc>https://docs.united-security-providers.ch/usp-aero/platform/1.0.x/reference/glossary/</loc>

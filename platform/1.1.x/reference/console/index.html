@@ -96,11 +96,15 @@
     </summary>
     <ul>
         
-<li><a href="/usp-aero/platform/1.1.x/install/requirements/">System Requirements</a></li>
+<li><a href="/usp-aero/platform/1.1.x/install/requirements/">Requirements</a></li>
         
 <li><a href="/usp-aero/platform/1.1.x/install/installation/">Installing from ISO</a></li>
         
+<li><a href="/usp-aero/platform/1.1.x/install/own-registry/">Use Your Own Registry</a></li>
+        
 <li><a href="/usp-aero/platform/1.1.x/install/firsttimewizard/">First-time setup wizard</a></li>
+        
+<li><a href="/usp-aero/platform/1.1.x/install/troubleshooting/">Troubleshooting</a></li>
     </ul>
   </details>
 </li>
@@ -439,16 +443,18 @@ added by other means are left alone.</li>
 for twice, the two entries must match, and it is rejected if the system's complexity check fails or if it is too
 similar to the current one.</p>
 <h3 id="option-p">P - Define proxy server for internet access</h3>
-<p>Sets the proxy used for outbound access, in particular for fetching the base image.</p>
+<p>Sets the proxy used to download the base OS image, when bootstrapping and for OS updates. Containers and the
+component inventory are pulled without the proxy - see <a href="/usp-aero/platform/1.1.x/install/requirements/#proxy-server">Network requirements</a>
+.</p>
 <ul>
 <li><strong>Values:</strong> <code>http://&lt;user&gt;:&lt;password&gt;@&lt;host&gt;:&lt;port&gt;</code>, where user, password and port are optional</li>
 </ul>
 <pre tabindex="0"><code>http://proxy.example.com
 http://proxy.example.com:1234
 https://myuser:mypassword@proxy.example.com:1234</code></pre>
-<p>User name and password must be <a href="https://en.wikipedia.org/wiki/Percent-encoding" target="_blank" rel="noopener">percent-encoded</a>
+<p>Username and password must be <a href="https://en.wikipedia.org/wiki/Percent-encoding" target="_blank" rel="noopener">percent-encoded</a>
 .
-As a consequence the user name cannot contain a <code>:</code> and the password cannot contain an <code>@</code>.</p>
+As a consequence the username cannot contain a <code>:</code> and the password cannot contain an <code>@</code>.</p>
 <p>Press Enter to keep the current setting, or enter <code>-</code> to remove the proxy configuration again.</p>
 <p>After the URL, a proxy bypass list is asked for. It names the hosts that are reached directly instead of through
 the proxy, for example a container registry on the local network. Entries are comma-separated:</p>
@@ -543,7 +549,7 @@ stored on the node and are used by &quot;Show repository tags&quot; and &quot;Bo
     </tr>
     <tr>
       <td>User password</td>
-      <td>any characters including spaces, but not at the start or end; asked only when a user name was given</td>
+      <td>any characters including spaces, but not at the start or end; asked only when a username was given</td>
     </tr>
     <tr>
       <td>Container image name incl. namespace</td>
@@ -586,7 +592,7 @@ stored on the node and are used by &quot;Show repository tags&quot; and &quot;Bo
     </tr>
     <tr>
       <td>User password</td>
-      <td>any characters including spaces, but not at the start or end; asked only when a user name was given</td>
+      <td>any characters including spaces, but not at the start or end; asked only when a username was given</td>
     </tr>
     <tr>
       <td>Container image name incl. namespace</td>
@@ -599,7 +605,10 @@ stored on the node and are used by &quot;Show repository tags&quot; and &quot;Bo
   </tbody>
 </table>
   </div>
-</div><p>At every prompt, press Enter to keep the current value or enter <code>-</code> to fall back to the default.</p>
+</div><p>The prompts are asked one after the other and cannot be cancelled. At every prompt, press Enter to keep the current
+value or enter <code>-</code> to fall back to the default. To change a single value, press Enter at all other prompts.</p>
+<p>To use a registry inside your network, see <a href="/usp-aero/platform/1.1.x/install/own-registry/">Use your own registry</a>
+.</p>
 <h3 id="option-t">T - Show repository tags</h3>
 <p>Lists the tags the registry offers for the configured image, after printing the registry, user, TLS
 and insecure settings it used. If registry and image are not set yet, it asks for them first.</p>

@@ -99,11 +99,15 @@
     </summary>
     <ul>
         
-<li><a href="/usp-aero/platform/latest/install/requirements/">System Requirements</a></li>
+<li><a href="/usp-aero/platform/latest/install/requirements/">Requirements</a></li>
         
 <li><a href="/usp-aero/platform/latest/install/installation/" aria-current="page">Installing from ISO</a></li>
         
+<li><a href="/usp-aero/platform/latest/install/own-registry/">Use Your Own Registry</a></li>
+        
 <li><a href="/usp-aero/platform/latest/install/firsttimewizard/">First-time setup wizard</a></li>
+        
+<li><a href="/usp-aero/platform/latest/install/troubleshooting/">Troubleshooting</a></li>
     </ul>
   </details>
 </li>
@@ -381,7 +385,13 @@ will be very straightforward, otherwise you require to configure the networking 
 using the <a href="/usp-aero/platform/latest/reference/console/">console menu</a>
  - see details below in chapter <a href="#without-dhcp--dns">Without DHCP / DNS</a>
 .</p>
-<ol>
+<div class="usp-admonition usp-admonition--note">
+    <p class="usp-admonition__title">Important</p>
+    <p>Before you start, check the <a href="/usp-aero/platform/latest/install/requirements/#network">Network requirements</a>
+. If the appliance must not access the
+internet, set up <a href="/usp-aero/platform/latest/install/own-registry/">your own registry</a>
+ first.</p>
+  </div><ol>
 <li>
 <p>Provide the installer ISO-image to the system and boot from it.</p>
 <p><button type="button" class="usp-zoomable" popovertarget="usp-zoom-image-0" aria-label="Expand image"><img src="/usp-aero/platform/latest/assets/images-console/1_installer_boot.png" alt="Console window during boot / setup"></button>
@@ -475,7 +485,11 @@ In the console menu type <code>S</code>:</p>
 <p>Select <code>Back</code> and then <code>Quit</code> to leave the Network Manager TUI.</p>
 </li>
 </ul>
-</li>
+<div class="usp-admonition usp-admonition--note">
+    <p class="usp-admonition__title">Note</p>
+    <p>Interfaces configured here are replaced by the configuration of the first-time setup wizard, where only the
+Management interface is configured.</p>
+  </div></li>
 <li>
 <p>Validate if the container registry is accessible:</p>
 <ul>
@@ -494,7 +508,9 @@ registry, you can configure it by typing <code>E</code>.</li>
 </ol>
 <p>The system will reboot automatically. Afterward, the <a href="/usp-aero/platform/latest/install/firsttimewizard/">first-time setup wizard</a>
   UI will become
-available on all configured network interfaces to finalize the installation.</p>
+available on all configured network interfaces to finalize the installation. Until it is up, the browser may show
+<code>404</code> - see <a href="/usp-aero/platform/latest/install/troubleshooting/#http-404">Troubleshooting</a>
+.</p>
 <div class="footnotes" role="doc-endnotes">
 <hr>
 <ol>

@@ -6,7 +6,7 @@
     <link rel="canonical" href="https://docs.united-security-providers.ch/usp-aero/platform/1.1.x/install/requirements/">
     <meta name="description" content="Installation, configuration and release notes for the USP Aero Suite: the Aero Platform and Aero WAAP.">
     <link rel="icon" href="/usp-aero/favicon.ico">
-    <title>System Requirements - USP Aero Platform documentation</title>
+    <title>Requirements - USP Aero Platform documentation</title>
     <link rel="stylesheet" href="/usp-aero/stylesheets/usp-docs.65ec41a132b70ffc2bd4b17a4dea8dd262f9ca31a22c29647c0b47711492f6ef.css">
     <link rel="stylesheet" href="/usp-aero/stylesheets/highlight.8ffd1f6914fb6b60dcf36f5b43cb54b0b569b46920e0f6c9223866c1132784f5.css">
     <link rel="stylesheet" href="/usp-aero/stylesheets/fonts.a423719d8c6b857f394a6c70f0289dc8e250e5ad1e3a465fd9930ea27ac05946.css">
@@ -17,6 +17,7 @@
 
     <input type="checkbox" id="__drawer" autocomplete="off" hidden>
     <label class="usp-overlay" for="__drawer" aria-hidden="true"></label>
+    <a href="#requirements" class="usp-skip">Skip to content</a>
     <header class="usp-header">
   <div class="usp-header__inner">
     <label class="usp-header__drawer" for="__drawer" aria-label="Navigation">
@@ -95,11 +96,15 @@
     </summary>
     <ul>
         
-<li><a href="/usp-aero/platform/1.1.x/install/requirements/" aria-current="page">System Requirements</a></li>
+<li><a href="/usp-aero/platform/1.1.x/install/requirements/" aria-current="page">Requirements</a></li>
         
 <li><a href="/usp-aero/platform/1.1.x/install/installation/">Installing from ISO</a></li>
         
+<li><a href="/usp-aero/platform/1.1.x/install/own-registry/">Use Your Own Registry</a></li>
+        
 <li><a href="/usp-aero/platform/1.1.x/install/firsttimewizard/">First-time setup wizard</a></li>
+        
+<li><a href="/usp-aero/platform/1.1.x/install/troubleshooting/">Troubleshooting</a></li>
     </ul>
   </details>
 </li>
@@ -322,6 +327,35 @@
 
       </div>
       <nav class="usp-toc usp-sidebar" aria-label="Table of contents">
+  <div class="usp-toc__title">Table of contents</div>
+  <ul>
+      <li>
+  <a href="#system">System</a>
+</li>
+
+      <li>
+  <a href="#network">Network</a>
+  <ul>
+      <li>
+  <a href="#outbound-connections">Outbound connections</a>
+</li>
+
+      <li>
+  <a href="#which-interface-needs-access">Which interface needs access</a>
+</li>
+
+      <li>
+  <a href="#interfaces-shown-as-disconnected">Interfaces shown as &quot;disconnected&quot;</a>
+</li>
+
+      <li>
+  <a href="#proxy-server">Proxy server</a>
+</li>
+
+  </ul>
+</li>
+
+  </ul>
 </nav>
       <main class="usp-content">
         
@@ -334,14 +368,128 @@
   </ol>
 </nav>
 <article class="usp-prose" data-pagefind-filter="docset:platform/1.1.x">
-  <h1>System Requirements</h1>
-  <p>The recommended minimum hardware requirements for running the USP Aero platform are:</p>
+  <h1 id="requirements">Requirements</h1>
+<h2 id="system">System</h2>
+<p>The recommended minimum system requirements for running the USP Aero platform are:</p>
 <ul>
 <li>CPU: 4 cores</li>
 <li>Memory: 8 GB</li>
 <li>Disk space: 40 GB</li>
 </ul>
 <p>The Aero platform supports current <code>x64</code> hardware as well as virtual machines (VMWare, VirtualBox, Hyper-V).</p>
+<h2 id="network">Network</h2>
+<p>The installer ISO contains only a minimal system. The USP Aero base OS image and all containers of the
+platform and its components are pulled from a container registry during and after the installation.
+Plan the network before you boot the installer.</p>
+<h3 id="outbound-connections">Outbound connections</h3>
+<div class="usp-table">
+  <table>
+  <thead>
+    <tr>
+      <th>Purpose</th>
+      <th>Destination</th>
+      <th>Port</th>
+      <th>When</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Base OS image, platform and component containers, component inventory</td>
+      <td>USP container registry <code>uspregistry.azurecr.io</code>, or your <a href="/usp-aero/platform/1.1.x/install/own-registry/">own registry mirror</a>
+</td>
+      <td>443/tcp</td>
+      <td>Installation, first-time setup, installing and updating components, OS updates</td>
+    </tr>
+    <tr>
+      <td>Image layers of the USP container registry</td>
+      <td><code>*.blob.core.windows.net</code></td>
+      <td>443/tcp</td>
+      <td>Same as above. Not needed with your own mirror.</td>
+    </tr>
+    <tr>
+      <td>Name resolution</td>
+      <td>DNS servers</td>
+      <td>53/udp, 53/tcp</td>
+      <td>Always, unless every name is resolved through <a href="/usp-aero/platform/1.1.x/reference/console/#option-a">static host entries</a>
+</td>
+    </tr>
+  </tbody>
+</table>
+  <button type="button" class="usp-table__expand" popovertarget="usp-zoom-table-0" aria-label="Expand table">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm16 0v6h-6v-2h4v-4h2z"/></svg>
+  </button>
+  <div id="usp-zoom-table-0" class="usp-lightbox" popover data-pagefind-ignore>
+    <button type="button" class="usp-lightbox__close" popovertarget="usp-zoom-table-0" popovertargetaction="hide" aria-label="Close">&times;</button>
+    <table>
+  <thead>
+    <tr>
+      <th>Purpose</th>
+      <th>Destination</th>
+      <th>Port</th>
+      <th>When</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Base OS image, platform and component containers, component inventory</td>
+      <td>USP container registry <code>uspregistry.azurecr.io</code>, or your <a href="/usp-aero/platform/1.1.x/install/own-registry/">own registry mirror</a>
+</td>
+      <td>443/tcp</td>
+      <td>Installation, first-time setup, installing and updating components, OS updates</td>
+    </tr>
+    <tr>
+      <td>Image layers of the USP container registry</td>
+      <td><code>*.blob.core.windows.net</code></td>
+      <td>443/tcp</td>
+      <td>Same as above. Not needed with your own mirror.</td>
+    </tr>
+    <tr>
+      <td>Name resolution</td>
+      <td>DNS servers</td>
+      <td>53/udp, 53/tcp</td>
+      <td>Always, unless every name is resolved through <a href="/usp-aero/platform/1.1.x/reference/console/#option-a">static host entries</a>
+</td>
+    </tr>
+  </tbody>
+</table>
+  </div>
+</div><div class="usp-admonition usp-admonition--note">
+    <p class="usp-admonition__title">Important</p>
+    <p>The appliance has to reach the registry through the whole life cycle, not only during the installation: the list of
+installable components and every component installation or update come from it.</p>
+  </div><p>Further connections depend on what you configure, for example log forwarding to a remote system, backup targets,
+identity providers or ACME certificate authorities.</p>
+<h3 id="which-interface-needs-access">Which interface needs access</h3>
+<p>Outbound connections leave through the interface that holds the <strong>default route</strong>.</p>
+<ul>
+<li><strong>During installation and bootstrapping</strong>, every connected interface tries to get an address via DHCP.
+To configure an interface manually, use <a href="/usp-aero/platform/1.1.x/reference/console/#option-s">option <code>S</code></a>
+ of the console menu.</li>
+<li><strong>After the <a href="/usp-aero/platform/1.1.x/install/firsttimewizard/">first-time setup</a>
+</strong>, only the Management interface is configured. The registry has
+to be reachable through it, directly or via a mirror.</li>
+<li><strong>Once more interfaces are assigned</strong>, the default route is on the interface whose gateway is configured. Set a
+gateway on one interface only, or mark the others with
+<a href="/usp-aero/platform/1.1.x/reference/gui/configuration/network/#dontUseGatewayAsDefaultRoute">Don't use as default route</a>
+. Reach other
+networks with <a href="/usp-aero/platform/1.1.x/reference/gui/configuration/network/#routes">routes</a>
+.</li>
+</ul>
+<h3 id="interfaces-shown-as-disconnected">Interfaces shown as &quot;disconnected&quot;</h3>
+<p>The first-time setup configures the Management interface only. All other network interfaces of the appliance have no
+configuration and are shown as disconnected, even if the virtual or physical link is up.</p>
+<p>Assign them a role - Internal or External - under
+<a href="/usp-aero/platform/1.1.x/reference/gui/configuration/network/">Configuration → Network</a>
+. The External interface is required by the WAAP
+component.</p>
+<h3 id="proxy-server">Proxy server</h3>
+<p>The proxy configured with <a href="/usp-aero/platform/1.1.x/reference/console/#option-p">option <code>P</code></a>
+ of the console menu is used to download the
+base OS image (bootstrapping and OS updates) only.</p>
+<p>Containers and the component inventory are pulled directly from the configured registry, without the proxy. Where
+the appliance has no direct access to the internet, use your <a href="/usp-aero/platform/1.1.x/install/own-registry/">own registry mirror</a>
+ inside your
+network.</p>
 
 
         </article>
