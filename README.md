@@ -13,7 +13,7 @@ make serve                  # build, then http://localhost:1313/usp-aero/ with l
 make build                  # build into public/, search index included
 make check-links            # build, then check every link, anchor and image
 make update-cross-reference # updates cross component references from latest to a given version 
-make import-api-docs        # copy the generated OpenAPI schemas from aero-mgmt-app into content/
+make import-api-docs        # copy the generated OpenAPI schemas from the products' repositories into content/
 make clean                  # remove the build output; bin/ stays
 make download-tools         # fetch the toolchain without building
 make clean-tools            # remove the toolchain from bin/
@@ -122,9 +122,9 @@ The full contract, including how the product resolves language and version, is
 ## API reference
 
 The endpoints of each product's management API are rendered with Swagger UI from the product's OpenAPI schema,
-which is generated from the OpenAPI annotations in [`aero-mgmt-app`](https://github.com/united-security-providers/aero-mgmt-app)
-(concept: `documentation/api-documentation.md` there). The schema is generated, never edited here. A wrong or incomplete 
-description must be fixed in the annotations of `aero-mgmt-app`.
+which is generated from the OpenAPI annotations in the product's management app
+(concept: `documentation/api-documentation.md` in that repository). The schema is generated, never edited here.
+A wrong or incomplete description must be fixed in the annotations in the management app's source.
 
 | Product | Page | Schema (page resources) |
 |---|---|---|
@@ -134,19 +134,27 @@ description must be fixed in the annotations of `aero-mgmt-app`.
 The page renders its schema with the shortcode `{{</* api-reference */>}}` (`layouts/_shortcodes/api-reference.html`).
 Swagger UI comes from the Hugo module [`github.com/hugomods/swagger-ui`](https://github.com/hugomods/swagger-ui),
 imported in `hugo.yaml`; `go.mod`/`go.sum` pin it and the Swagger UI version it mounts. The shortcode uses the
-module's files but not its shortcode, which takes no Swagger UI options, nor its CSS partial, which needs Dart Sass.
+module's files but not its provided shortcode, which takes no Swagger UI options, nor its CSS partial, which needs Dart Sass.
 It renders Swagger UI into a shadow root, so the theme's styles and Swagger UI's don't affect each other.
 
-To update `latest`, build `aero-mgmt-app` (every build generates the schemas) and import them:
+Each product's management app is built in its own repository, and every build there generates the schema into
+`target/api-docs/`:
+
+| Product | Repository (`API_REPO_<product>`, default) | Schema | Generate only the schema |
+|---|---|---|---|
+| platform | `../aero-mgmt-app` | `quarkus-frontends/core-host/target/api-docs/` | `./mvnw process-classes -pl 'quarkus-frontends/core-host,!ui-shared-lib' -am` |
+| waap | `../aero-feature-waap` | `target/api-docs/` | `./mvnw process-classes` |
+
+To update `latest`, build the products' repositories, then import the schemas here. If a checkout isn't next to
+this repository, pass its path:
 
 ```bash
-# in aero-mgmt-app (or any full build)
-./mvnw process-classes -pl 'quarkus-frontends/core-host,quarkus-frontends/feature-waap,!ui-shared-lib' -am
-# here
-make import-api-docs MGMT_APP=../aero-mgmt-app
+make import-api-docs                                  # every product
+make import-api-docs-waap API_REPO_waap=~/src/aero-feature-waap   # one product, checkout elsewhere
 ```
 
-`make import-api-docs-platform` or `make import-api-docs-waap` imports only one product.
+A new product needs its `API_REPO_`, `API_DOCS_SRC_`, `API_BUILD_` and `API_DOCS_DST_` variables and an entry in
+`API_PRODUCTS` in the `Makefile`.
 
 ## Draft pages
 

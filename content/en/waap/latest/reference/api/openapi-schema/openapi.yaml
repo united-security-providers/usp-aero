@@ -131,25 +131,25 @@ components:
           format: int32
           description: Time between active health checks (in seconds)
           maximum: 99999
-          minimum: 0
+          minimum: 1
         requestTimeoutSec:
           type: integer
           format: int32
           description: Time to wait for a health check response (in seconds)
           maximum: 99999
-          minimum: 0
+          minimum: 1
         unhealthyThreshold:
           type: integer
           format: int32
           description: Number of unhealthy health checks required before a backend
             host is marked unhealthy
-          minimum: 0
+          minimum: 1
         healthyThreshold:
           type: integer
           format: int32
           description: Number of healthy health checks required before a backend host
             is marked healthy
-          minimum: 0
+          minimum: 1
         type:
           description: Type of health checking
           type: string
@@ -171,7 +171,7 @@ components:
         hostname:
           type: string
           description: HTTP host that will be requested during health checking (uses
-            endpoint's address if not specified)
+            endpoint's host header or route hostname if not specified)
         path:
           type: string
           description: HTTP path that will be requested during health checking
@@ -230,7 +230,6 @@ components:
       description: Holds the information about general backend settings
       required:
       - name
-      - loadBalancer
       properties:
         name:
           type: string
@@ -245,12 +244,32 @@ components:
           description: Type of the Load Balancer for Backend
           type: string
           $ref: "#/components/schemas/LoadBalancer"
-        backendStickiness:
-          type: boolean
-          description: Backend Stickiness
+        stickiness:
+          description: "Cookie based backend stickiness (session persistence), disabled\
+            \ if not set"
+          type: object
+          $ref: "#/components/schemas/BackendStickinessDto"
         comments:
           type: string
           description: Comments about general backend settings
+    BackendStickinessDto:
+      type: object
+      description: Cookie based backend stickiness
+      properties:
+        cookieName:
+          type: string
+          description: "Cookie name, generated if not specified"
+          maxLength: 128
+        absoluteTimeout:
+          type: string
+          description: Absolute session timeout. Only required while the lifetime
+            type is PERMANENT
+        lifetimeType:
+          description: Cookie lifetime type
+          type: string
+          $ref: "#/components/schemas/StickinessLifetimeType"
+      required:
+      - lifetimeType
     BackendTimeoutsLimitsDto:
       type: object
       description: Holds the information about general backend timeouts and limits
@@ -883,6 +902,7 @@ components:
       type: string
       enum:
       - RESPONSE
+      - REQUEST
     ErrorPageResponseStatusCode:
       type: string
       enum:
@@ -1603,6 +1623,18 @@ components:
       enum:
       - cidr
       - ip
+    RouteCompressionDto:
+      type: object
+      description: Response compression settings
+      properties:
+        enabled:
+          type: boolean
+          description: Whether compression is enabled for this route
+        minContentLength:
+          type: integer
+          format: int32
+          description: Minimum response size in bytes to compress
+          minimum: 30
     RouteDto:
       type: object
       description: Holds the information about virtual host route
@@ -1688,6 +1720,10 @@ components:
           description: Max request size settings
           type: object
           $ref: "#/components/schemas/RouteRequestSizeSettingsDto"
+        compression:
+          description: Compression
+          type: object
+          $ref: "#/components/schemas/RouteCompressionDto"
         comments:
           type: string
           description: Comments about HTTP settings
@@ -2233,6 +2269,11 @@ components:
           type: integer
           format: int64
           description: Size of the static content entry
+    StickinessLifetimeType:
+      type: string
+      enum:
+      - PERMANENT
+      - SESSION
     StrictTransportSecurityDto:
       type: object
       description: Holds the information about the Strict-Transport-Security (HSTS)

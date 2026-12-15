@@ -149,6 +149,10 @@
             "type" : "string",
             "description" : "Version of the component",
             "format" : "semver"
+          },
+          "nonCompatibleVersion" : {
+            "type" : "boolean",
+            "description" : "No version of the component is compatible with the installed core-host version; componentVersion is the latest one."
           }
         }
       },
@@ -1475,17 +1479,26 @@
             "description" : "New version of the component (if available)",
             "format" : "semver"
           },
+          "nonCompatibleAvailableVersion" : {
+            "type" : "boolean",
+            "description" : "The latest available version is not compatible with the parent component"
+          },
+          "nonCompatibleInstalledVersion" : {
+            "type" : "boolean",
+            "description" : "The currently installed version is not compatible with the parent component"
+          },
           "undeployable" : {
             "type" : "boolean",
             "description" : "The component can be undeployed"
           },
           "rollbackVersion" : {
             "type" : "string",
-            "description" : "Version this component would roll back to (if rollback is available)",
+            "description" : "Version this component would roll back to (if rollback is available and that version is in the inventory)",
             "format" : "semver"
           },
-          "rollbackAvailable" : {
-            "type" : "boolean"
+          "nonCompatibleRollbackVersion" : {
+            "type" : "boolean",
+            "description" : "The version this component would roll back to is not compatible with the parent component"
           }
         }
       },

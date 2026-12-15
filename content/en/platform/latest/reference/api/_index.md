@@ -1,5 +1,5 @@
 ---
-title: "API usage"
+title: "API"
 weight: 15
 ---
 
@@ -27,7 +27,7 @@ https://<appliance>/api/
 ```
 
 `<appliance>` is the host name or IP address you open the management GUI with. In an HA cluster,
-use the cluster's address, see [HA clusters](../../operations/api/access-the-management-api#ha-clusters). In the [OpenAPI schema](openapi-schema/#try-it-out), enter it as `baseUri`, for example
+use the cluster's address, see [HA clusters](../../operations/api/access-the-management-api#ha-clusters). In the [OpenAPI schema](openapi-schema/#curl-command), enter it as `baseUri`, for example
 `https://aero.example.com`, and the token under "Authorize".
 
 ## Authentication {#authentication}

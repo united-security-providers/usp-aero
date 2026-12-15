@@ -13,7 +13,7 @@ Use this section while looking at a screen. For how a change becomes active, rea
 task, see the [Operations guides](../operations/).
 
 * [GUI](gui/): one page per screen of the management GUI, in the order of its navigation
-* [API usage](api/): the management API, for scripts and automation
+* [API](api/): the management API, for scripts and automation
 * [OpenAPI schema](api/openapi-schema/): every endpoint of the management API
 * [Console menu](console): the menu on the appliance's local console
 * [Value types](value-types): the value formats that recur across settings

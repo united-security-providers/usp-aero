@@ -73,14 +73,13 @@ Every action in the management GUI is an API call, so the network view of the br
 tools also shows which requests a task takes.
 
 An API client can do what a user with the same role can do, with a few exceptions, see
-[Roles and permissions](../../concepts/roles-and-permissions#api-clients). Every change it makes is
-logged with its ID, for example `ci-pipeline (API client) POST /api/clm/components/activation -> 200`.
+[Roles and permissions](../../concepts/roles-and-permissions#api-clients).
 
 ## Apply configuration changes
 
 A change made through the API is a draft change, exactly as one saved in the GUI, see
 [Configuration lifecycle](../../concepts/configuration-lifecycle). To make it effective, create a
-revision of the component and deploy it (Administrator only). The example deploys the changes of the
+revision of the component and deploy it. The example deploys the changes of the
 WAAP component, `GET /api/clm/components` lists the names of all components:
 
 ```bash
@@ -115,15 +114,17 @@ accepted by the node that issued it. Therefore:
 The [API Clients](../../reference/gui/user-management/api-clients#secretRotatedAt-column) list warns
 when a secret is older than recommended. To replace it:
 
-1. Agree on a time with the owner of the script or pipeline: between the deployment (step 3) and the
-   update of the secret store (step 4), the client can't get new tokens.
+1. Agree on a time with the owner of the script or pipeline.
+   > [!WARNING]
+   > Between the deployment (step 3) and the update of the secret store (step 4), the client can't get new tokens.
 2. Click [Regenerate secret](../../reference/gui/user-management/api-clients#regenerate-secret) and
    copy the new secret.
 3. Create a revision and deploy it. From then on, the old secret is rejected.
 4. Store the new secret in the secret store of the script or pipeline.
 
-For a change without any interruption, create a second client with the same role, switch the script
-or pipeline to it, then delete the old client.
+> [!TIP]
+> For a change without any interruption, create a second client with the same role, switch the script
+> or pipeline to it, then delete the old client.
 
 ## Troubleshooting
 
