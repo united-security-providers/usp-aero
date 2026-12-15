@@ -19,7 +19,9 @@ This will open the first-time setup wizard UI:
 
 ## Configure hostname
 
-Enter the hostname for this system. Besides the configured IP address in the next step this hostname can be used to access the UI:
+Enter the fully qualified domain name (FQDN) of this system, e.g. `aero-1.example.com`. Besides the configured IP
+address in the next step, this name can be used to access the UI, and the link at the end of the wizard points to it.
+Register the name in your DNS so that it resolves to the Management IP address:
 
 ![First Time Setup Wizard Hostname](../assets/images-wizard/2_fts_hostname.png)
 
@@ -36,8 +38,9 @@ should already be prefilled:
 
 ## Configure Container Settings
 
-Specify the container registry used to pull the container images from. It's possible to use your own mirror registry,
-if you have one. If you use the official USP container registry[^1] ensure that you provide your username and password provided to you.
+Specify the container registry used to pull the container images from. It's possible to use
+[your own registry](own-registry), if you have one. If you use the official USP container registry[^1] ensure that you
+use your username and password provided to you.
 
 ![First Time Setup Wizard Container Registry](../assets/images-wizard/4_fts_registry.png)
 
@@ -60,7 +63,20 @@ As the final step for the first-time wizard, you are asked to review the configu
 
 If so, confirm the settings by clicking the "Initialize Aero" button.
 
-The system will apply the configuration which can take up to a few minutes.
-Afterwards, you can click the link shown and you will see the USP Aero login page. The Aero Platform is initialized and ready to be configured further.
+The system will apply the configuration and download and start its containers. Depending on the bandwidth to the
+registry this can take several minutes. In the meantime, the browser may show `404` or `no healthy upstream` - see
+[Troubleshooting](troubleshooting#http-404)
+
+Afterward, you can click the link shown, and you will see the USP Aero login page. If the link does not open, use
+`https://<management-ip>/` instead. The Aero Platform is initialized and ready to be configured further.
+
+## Next steps
+
+1. Log in as `admin`.
+2. Assign the other network interfaces - Internal and External - under
+   [Configuration → Network](../reference/gui/configuration/network). Until then they are shown as disconnected.
+3. Check the container registry access: open [Components](../reference/gui/components) and click
+   [Reload inventory](../reference/gui/components#onFetchInventory).
+4. [Install a component](../operations/components/install-a-component), e.g. WAAP.
 
 [^1]: USP Container registry is available at `uspregistry.azurecr.io` using https.

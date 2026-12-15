@@ -64,7 +64,8 @@ similar to the current one.
 
 ### P - Define proxy server for internet access {#option-p}
 
-Sets the proxy used for outbound access, in particular for fetching the base image.
+Sets the proxy used to download the base OS image, when bootstrapping and for OS updates. Containers and the
+component inventory are pulled without the proxy - see [Network requirements](../install/requirements#proxy-server).
 
 - **Values:** `http://<user>:<password>@<host>:<port>`, where user, password and port are optional
 
@@ -107,7 +108,10 @@ stored on the node and are used by "Show repository tags" and "Bootstrap contain
 | Container image name incl. namespace | letters, digits, hyphens, periods and forward slashes, none of them at the start or end or twice in a row; at most 255 characters |
 | Repository tag | starts with a letter, digit or underscore, followed by letters, digits, periods, underscores or hyphens; at most 128 characters |
 
-At every prompt, press Enter to keep the current value or enter `-` to fall back to the default.
+The prompts are asked one after the other and cannot be cancelled. At every prompt, press Enter to keep the current
+value or enter `-` to fall back to the default. To change a single value, press Enter at all other prompts.
+
+To use a registry inside your network, see [Use your own registry](../install/own-registry).
 
 ### T - Show repository tags {#option-t}
 
