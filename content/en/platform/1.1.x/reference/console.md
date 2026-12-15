@@ -104,11 +104,11 @@ stored on the node and are used by "Show repository tags" and "Bootstrap contain
 | Does the registry use TLS? | `y` or `n` |
 | Is the registry considered 'insecure'[^1]?  | `y` or `n`; asked only when TLS is used. |
 | Registry username | letters, digits and hyphens, not at the start or end and not twice in a row; at most 30 characters |
-| User password | any characters including spaces, but not at the start or end; asked only when a user name was given |
+| User password | any characters including spaces, but not at the start or end; asked only when a username was given |
 | Container image name incl. namespace | letters, digits, hyphens, periods and forward slashes, none of them at the start or end or twice in a row; at most 255 characters |
 | Repository tag | starts with a letter, digit or underscore, followed by letters, digits, periods, underscores or hyphens; at most 128 characters |
 
-The prompts are asked one after the other and cannot be canceled. At every prompt, press Enter to keep the current
+The prompts are asked one after the other and cannot be cancelled. At every prompt, press Enter to keep the current
 value or enter `-` to fall back to the default. To change a single value, press Enter at all other prompts.
 
 To use a registry inside your network, see [Use your own registry](../install/own-registry).

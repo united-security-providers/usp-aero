@@ -76,7 +76,7 @@ https://myuser:mypassword@proxy.example.com:1234
 ```
 
 User name and password must be [percent-encoded](https://en.wikipedia.org/wiki/Percent-encoding).
-As a consequence the user name cannot contain a `:` and the password cannot contain an `@`.
+As a consequence the username cannot contain a `:` and the password cannot contain an `@`.
 
 Press Enter to keep the current setting, or enter `-` to remove the proxy configuration again.
 
@@ -104,7 +104,7 @@ stored on the node and are used by "Show repository tags" and "Bootstrap contain
 | Does the registry use TLS? | `y` or `n` |
 | Is the registry considered 'insecure'[^1]?  | `y` or `n`; asked only when TLS is used. |
 | Registry username | letters, digits and hyphens, not at the start or end and not twice in a row; at most 30 characters |
-| User password | any characters including spaces, but not at the start or end; asked only when a user name was given |
+| User password | any characters including spaces, but not at the start or end; asked only when a username was given |
 | Container image name incl. namespace | letters, digits, hyphens, periods and forward slashes, none of them at the start or end or twice in a row; at most 255 characters |
 | Repository tag | starts with a letter, digit or underscore, followed by letters, digits, periods, underscores or hyphens; at most 128 characters |
 

@@ -5,7 +5,7 @@ weight: 50
 
 # Use Your Own Registry
 
-Instead of pulling from the USP container registry[^1] directly, the appliance can pull from a OCI-compliant registry inside your
+Instead of pulling from the USP container registry[^1] directly, the appliance can pull from an OCI-compliant registry inside your
 network. This is the way to go when the appliance can't access the internet directly.
 
 The simplest setup is a **remote (pull-through) repository** that proxies the USP registry with the credentials
