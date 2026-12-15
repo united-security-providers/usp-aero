@@ -75,7 +75,7 @@ changed.
 ### Client ID {#id}
 
 The ID the client authenticates with when it requests a token. It is also the name the client is
-shown with in the logs, for example `ci-pipeline (API client)`.
+shown with in the logs, for example `ci-pipeline (API client)`. The suffix `(API client)` is added to distinguish between API clients and user requests.
 
 - **Values:** 3 to 40 characters; lowercase letters, digits and hyphens (`-`) only. Can't be changed
   once the client has been created. The IDs `aero-mgmt` and `aero-core-host` are reserved. API
