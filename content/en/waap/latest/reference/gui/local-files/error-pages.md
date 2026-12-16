@@ -11,6 +11,28 @@ upload an archive to add several at once. "Download All" downloads all error pag
 
 An error page that a virtual host uses cannot be deleted. Remove it from the virtual host first.
 
+## List of error pages
+
+### Name {#name-column}
+
+The file's [name](#name).
+
+### Content Type {#contentType-column}
+
+The file's [content type](#contentType).
+
+### Size {#size-column}
+
+The size of the file's content.
+
+### Modified {#updatedAt-column}
+
+When the file was last changed.
+
+### Actions {#actions}
+
+Open, download or delete a file.
+
 ## Error Page details
 
 Allows to view/edit a local error page's details.

@@ -13,6 +13,28 @@ maintenance pages as an archive.
 A maintenance page that a virtual host references cannot be deleted, even if the maintenance page is
 inactive on that virtual host. Remove it from the virtual host first.
 
+## List of maintenance pages
+
+### Name {#name-column}
+
+The file's [name](#name).
+
+### Content Type {#contentType-column}
+
+The file's [content type](#contentType).
+
+### Size {#size-column}
+
+The size of the file's content.
+
+### Modified {#updatedAt-column}
+
+When the file was last changed.
+
+### Actions {#actions}
+
+Open, download or delete a file.
+
 ## Maintenance Page details
 
 Allows to view/edit a local maintenance page's details.

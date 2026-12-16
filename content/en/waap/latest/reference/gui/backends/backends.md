@@ -6,8 +6,7 @@ weight: 10
 # Backends
 
 This screen offers management of WAF target backend servers. A backend server is a web server
-providing a web application over HTTP(s) or WebSocket. A remote authentication server or an ICAP
-server is also represented as a backend server. Backend servers can be assigned to
+providing a web application over HTTP(s) or WebSocket. Backend servers can be assigned to
 [routes](../vhosts/routes/routes).
 
 A backend server consists of a name, a list of endpoints and SSL/TLS settings for encryption of data
@@ -51,12 +50,14 @@ The name is a label for the backend, just visible in the configuration.
   digits, spaces and hyphens
 - **Required:** yes
 
-### Backend endpoints {#backendEndpoints}
+### Backend Endpoints {#backendEndpoints}
 
 A backend endpoint consists of an IP address and port, as well as an optional host header value.
 IPv4 and IPv6 are supported (given matching network interface configuration). More than one endpoint
-can be added by clicking the "+" icon, up to 256. The [Load Balancer](#loadBalancer) and
-[Backend Stickiness](#stickinessEnabled) settings are only shown when the backend has more than one
+can be added by clicking the "+" icon, up to 256, and at least one is required.
+The endpoints of one backend are either all IP addresses or all hostnames.
+If multiple endpoints are configured for the backend, various types of load-balancing can be enabled for them (see below).
+The [Load Balancer](#loadBalancer) and [Backend Stickiness](#stickinessEnabled) settings are only shown when the backend has more than one
 endpoint.
 
 A backend with a single endpoint has no load balancer and no stickiness settings. When endpoints are
@@ -92,7 +93,7 @@ How requests are distributed across the backend's endpoints. The field is only s
 backend has more than one [endpoint](#backendEndpoints). There are several different types of
 load-balancing available.
 
-- **Least Request**
+- **Least Request** - Healthy endpoints are picked at random. The request goes to the one with fewer active requests.
 - **Random** - Requests are distributed to the endpoints in a random fashion.
 - **Round Robin** - Each new request is forwarded to another endpoint until each endpoint was used,
   then it starts again with the first one.
@@ -150,3 +151,10 @@ The lifetime of the cookie.
 ### Used in {#used-in}
 
 Shows the virtual hosts and routes that reference this backend.
+
+## Comments {#comments}
+
+Free text about the backend's settings. It is only shown in the configuration.
+
+- **Values:** text
+- **Default:** none

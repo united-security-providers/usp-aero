@@ -7,7 +7,8 @@ weight: 30
 
 ### TLS Connection {#tlsEnabled}
 
-Allows to enable TLS for the backend connection.
+Allows to enable TLS for the backend connection. The other settings on this tab are only shown while
+it is on.
 
 - **Values:** `on` or `off`
 - **Default:** `off`
@@ -15,10 +16,9 @@ Allows to enable TLS for the backend connection.
 ### Trusted CA Certificate {#trustedCaCertificateId}
 
 Select a trusted CA certificate for the connection. This will be used to verify the server
-certificate of the backend.
+certificate of the backend. Only shown while Skip Certificate Validation is off.
 
-- **Values:** one of the uploaded CA certificates (see
-  [Certificates & Keys](../certificates/certificates-and-keys)), or not defined
+- **Values:** one of the uploaded [CA certificates](../certificates/ca-certificates), or not defined
 - **Default:** none
 - **Required:** yes, when TLS Connection is on and Skip Certificate Validation is off
 
@@ -57,3 +57,10 @@ Allows to define a specific set of TLS versions that are available for the backe
 
 The list of TLS ciphers and algorithms allowed for the backend connection. See
 [TLS versions, ciphers and algorithms](../../tls-settings).
+
+## Comments {#comments}
+
+Free text about the backend's TLS settings. It is only shown in the configuration.
+
+- **Values:** text
+- **Default:** none

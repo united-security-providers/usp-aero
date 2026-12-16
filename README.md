@@ -12,7 +12,7 @@ Hugo, Pagefind and lychee will always be downloaded with the make target `downlo
 make serve                  # build, then http://localhost:1313/usp-aero/ with live reload
 make build                  # build into public/, search index included
 make check-links            # build, then check every link, anchor and image
-make update-cross-reference # updates cross component references from latest to a given version 
+make update-cross-reference # updates cross component references from latest to a given version
 make clean                  # remove the build output; bin/ stays
 make download-tools         # fetch the toolchain without building
 make clean-tools            # remove the toolchain from bin/
@@ -35,7 +35,7 @@ Documentation of one component can link to pages in another component. This is t
 `latest` during development, but could also apply to a released version if we want to point
 to a newer released.
 
-The following command will update all links to component platform in the component waap/1.0.x to 
+The following command will update all links to component platform in the component waap/1.0.x to
 version `1.0.x`.
 ```bash
 make update-cross-reference IN=waap/1.0.x TO=platform/1.0.x
@@ -65,7 +65,7 @@ written. Two main folders are common:
 - `reference/`- Reference describes, it does not instruct: a procedure spanning several screens
   is a how-to guide that the reference page links to.
   - `gui/` - one page per screen or tab of the management GUI, mirroring its navigation, with one
-  section per field. 
+  section per field.
   - `api/` - same for API (not yet prepared)
 
 A field's entry states what the setting does and what may be put in it:

@@ -7,7 +7,8 @@ weight: 40
 
 ## Cookie Manipulation
 
-Allows to change cookies on the fly, configured separately for the "Request" and "Response" tabs.
+Allows to change cookies on the fly, in the "Cookie Manipulation" section of the route's
+[Headers](headers) tab, configured separately for its "Request" and "Response" tabs.
 Cookie names must be unique within a tab. Up to 64 manipulations may be added per tab; click the "+"
 icon to add one.
 
@@ -31,7 +32,7 @@ The change to make to the cookie.
 
 The name of the cookie.
 
-- **Values:** letters, digits and the characters `!#$%&'*+.^_`|~-`, at most 256 characters
+- **Values:** letters, digits and the characters `` !#$%&'*+.^_`|~- ``, at most 256 characters
 - **Default:** none
 - **Required:** yes
 
@@ -63,7 +64,7 @@ The change to make to the attribute.
 The name of the attribute. Pick one of the known attributes from the list, or type the name of any
 other attribute.
 
-- **Values:** letters, digits and the characters `!#$%&'*+.^_`|~-`, at most 256 characters
+- **Values:** letters, digits and the characters `` !#$%&'*+.^_`|~- ``, at most 256 characters
 - **Default:** none
 - **Required:** yes
 

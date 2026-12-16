@@ -19,7 +19,7 @@ Reloads the list of installed components and available versions from the compone
 
 ### Add Component {#onAddComponent}
 
-Deploys a new component onto this appliance. Opens the "Add component" dialog, that shows a list
+Deploys a new component onto this appliance. Opens the "Add Component" dialog, that shows a list
 of available, additional components, if any.
 
 ## Component list

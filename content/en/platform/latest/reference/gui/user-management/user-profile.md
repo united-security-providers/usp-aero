@@ -5,8 +5,9 @@ weight: 20
 
 # User profile and password
 
-Opened from the user profile menu in the top navigation bar. (see
-[Management GUI overview](../../../concepts/gui-overview)). Here the user can change his own password.
+Opened from the user profile menu in the top navigation bar (see
+[Management GUI overview](../../../concepts/gui-overview)). Here the user can edit their own profile
+and change their own password.
 
 ## User Profile
 

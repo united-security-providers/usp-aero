@@ -60,7 +60,7 @@ use.
 
 Drag and drop the certificate and/or key file (PKCS#12, PEM/DER format) into the predefined field or
 choose the file manually. The certificate must set the following keyUsage flags: "Digital Signature",
-"Non Repudiation" and "Key Encipherment".
+"Non Repudiation" and "Key Encipherment". It must not be expired.
 
 ### Name {#name}
 

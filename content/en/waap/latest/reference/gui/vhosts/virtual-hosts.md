@@ -61,8 +61,8 @@ Deletes the virtual host, after confirmation.
 
 The name is a label for the virtual host, just visible in the configuration.
 
-- **Values:** free text. Use only letters, digits, hyphens, dots (`.`) and spaces; must start and
-  end with a letter or digit, at most 253 characters.
+- **Values:** text of at most 253 characters, written as one or more dot-separated labels of letters,
+  digits, spaces and hyphens
 - **Required:** yes
 
 ### Listener {#listenerId}
@@ -145,5 +145,12 @@ Whether the site should be included in browser HSTS preload lists.
 
 ## Routes
 
-Allows to configure routes (URL locations) for this virtual host. Click the "+" icon to add a new
-route. See [Routes](routes/routes).
+Allows to configure routes (URL locations) for this virtual host, up to 16. Click the "+" icon to add
+a new route. See [Routes](routes/routes).
+
+## Comments {#comments}
+
+Free text about the virtual host. It is only shown in the configuration.
+
+- **Values:** text
+- **Default:** none

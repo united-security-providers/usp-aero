@@ -48,10 +48,10 @@ The CA certificate used to validate the ACME server's own certificate. Add CA ce
 ### Skip Certificate Validation {#skipCertificateValidation}
 
 Skips validation of the ACME server's certificate. This is turned on automatically whenever no
-[Trusted CA Certificate](#trustedCaCertificateId) is selected.
+[Trusted CA Certificate](#trustedCaCertificateId) is selected, and off when one is selected.
 
 - **Values:** `on` or `off`
-- **Default:** `off`
+- **Default:** `on`, since no Trusted CA Certificate is selected
 
 ### Contact Email Address {#contactEmailAddress}
 
@@ -65,7 +65,8 @@ revocation notices).
 
 The key algorithm and size to generate the certificate with.
 
-- **Values:** one of the key types supported by this system
+- **Values:** `ECDSA P-256`, `ECDSA P-384`, `RSA 2048` or `RSA 4096`
+- **Default:** none
 - **Required:** yes
 
 ### External Account Binding (EAB)

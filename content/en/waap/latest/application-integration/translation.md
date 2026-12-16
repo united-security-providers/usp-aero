@@ -23,7 +23,7 @@ serves. If you instead want the client to be sent to a different URL, use [Redir
     Test the pattern against real request paths. A pattern that matches more broadly than intended
     rewrites paths silently; the client gets no error, but the backend receives a path it does not recognize.
 
-6. [Create a revision and deploy it](../../../platform/latest/concepts/configuration-lifecycle) to
+5. [Create a revision and deploy it](../../../platform/latest/concepts/configuration-lifecycle) to
 apply the change.
 
 ## Related

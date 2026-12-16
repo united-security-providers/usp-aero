@@ -29,7 +29,7 @@ The job's schedule, shown as configured.
 
 Whether the backup data produced by this job includes the private key files.
 
-- **Values:** `Full (incl. Keys)`, `Full (no Keys)`
+- **Values:** `Full (incl. Keys)`
 
 ### Edit {#edit}
 
@@ -41,7 +41,7 @@ Deletes this backup job.
 
 ### Trigger Backup job now {#triggerRun}
 
-Runs this backup job immediately, without waiting for its schedule.
+Runs this backup job immediately, without waiting for its schedule. It is offered in the row's menu.
 
 ### Check connection {#checkConnection}
 
@@ -74,6 +74,7 @@ key icon only appears once a remote target is selected.
 Defines the scheduling for this backup job in common cron syntax.
 
 - **Values:** [cron expression](../../value-types#cron)
+- **Default:** `0 0/1 * * *` (every hour)
 - **Required:** yes
 
 ### Type {#type}

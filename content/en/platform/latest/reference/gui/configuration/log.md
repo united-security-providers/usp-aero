@@ -38,9 +38,9 @@ The protocol used to send the log data. Choose the one your log server expects.
 - **Default:** `Syslog`
 - **Required:** yes
 
-## TLS
+## TLS {#tlsEnabled}
 
-A switch that encrypts the connection to the log server. Leave it on unless the log server does not
+A switch that encrypts the connection to the log server. Turn it on unless the log server does not
 support TLS; without it, log data crosses the network in the clear.
 
 - **Values:** `on` or `off`
