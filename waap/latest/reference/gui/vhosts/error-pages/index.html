@@ -6,7 +6,7 @@
     <link rel="canonical" href="https://docs.united-security-providers.ch/usp-aero/waap/latest/reference/gui/vhosts/error-pages/">
     <meta name="description" content="Installation, configuration and release notes for the USP Aero Suite: the Aero Platform and Aero WAAP.">
     <link rel="icon" href="/usp-aero/favicon.ico">
-    <title>Error Pages &amp; Maintenance Pages - USP Aero WAAP documentation</title>
+    <title>Error Pages, Maintenance Pages &amp; Lua Scripts - USP Aero WAAP documentation</title>
     <link rel="stylesheet" href="/usp-aero/stylesheets/usp-docs.65ec41a132b70ffc2bd4b17a4dea8dd262f9ca31a22c29647c0b47711492f6ef.css">
     <link rel="stylesheet" href="/usp-aero/stylesheets/highlight.8ffd1f6914fb6b60dcf36f5b43cb54b0b569b46920e0f6c9223866c1132784f5.css">
     <link rel="stylesheet" href="/usp-aero/stylesheets/fonts.a423719d8c6b857f394a6c70f0289dc8e250e5ad1e3a465fd9930ea27ac05946.css">
@@ -17,7 +17,7 @@
 
     <input type="checkbox" id="__drawer" autocomplete="off" hidden>
     <label class="usp-overlay" for="__drawer" aria-hidden="true"></label>
-    <a href="#error-pages--maintenance-pages" class="usp-skip">Skip to content</a>
+    <a href="#error-pages-maintenance-pages--lua-scripts" class="usp-skip">Skip to content</a>
     <header class="usp-header">
   <div class="usp-header__inner">
     <label class="usp-header__drawer" for="__drawer" aria-label="Navigation">
@@ -237,7 +237,7 @@
         
 <li><a href="/usp-aero/waap/latest/reference/gui/vhosts/rule-engine/">Rule Engine</a></li>
         
-<li><a href="/usp-aero/waap/latest/reference/gui/vhosts/error-pages/" aria-current="page">Error Pages &amp; Maintenance Pages</a></li>
+<li><a href="/usp-aero/waap/latest/reference/gui/vhosts/error-pages/" aria-current="page">Error Pages, Maintenance Pages &amp; Lua Scripts</a></li>
         
 <li><a href="/usp-aero/waap/latest/reference/gui/vhosts/rate-limiting/">Rate Limiting</a></li>
         <li class="usp-nav__section">
@@ -261,6 +261,8 @@
 <li><a href="/usp-aero/waap/latest/reference/gui/vhosts/routes/translation-and-redirect/">Translation &amp; Redirect</a></li>
         
 <li><a href="/usp-aero/waap/latest/reference/gui/vhosts/routes/timeouts/">Timeouts</a></li>
+        
+<li><a href="/usp-aero/waap/latest/reference/gui/vhosts/routes/lua-scripts/">Lua Scripts</a></li>
     </ul>
   </details>
 </li>
@@ -414,6 +416,20 @@
   </ul>
 </li>
 
+      <li>
+  <a href="#lua-scripts">Lua Scripts</a>
+  <ul>
+      <li>
+  <a href="#localLuaScriptId">Lua Script</a>
+</li>
+
+      <li>
+  <a href="#executionOrder">Execution Order</a>
+</li>
+
+  </ul>
+</li>
+
   </ul>
 </nav>
       <main class="usp-content">
@@ -429,8 +445,8 @@
   </ol>
 </nav>
 <article class="usp-prose" data-pagefind-filter="docset:waap/latest">
-  <h1 id="error-pages--maintenance-pages">Error Pages &amp; Maintenance Pages</h1>
-<p>The virtual host's &quot;Error Pages &amp; Maintenance Pages&quot; tab has two sections:</p>
+  <h1 id="error-pages-maintenance-pages--lua-scripts">Error Pages, Maintenance Pages &amp; Lua Scripts</h1>
+<p>The virtual host's &quot;Error Pages, Maintenance Pages &amp; Lua Scripts&quot; tab has three sections:</p>
 <ul>
 <li><a href="#error-pages">Error Pages</a>
 : serve a local error page instead of the backend's response when the
@@ -438,6 +454,8 @@ response has a given status code.</li>
 <li><a href="#maintenance-pages">Maintenance Pages</a>
 : serve a local maintenance page on selected routes without
 forwarding the request to the backend.</li>
+<li><a href="#lua-scripts">Lua Scripts</a>
+: run Lua scripts on the requests and responses of this virtual host.</li>
 </ul>
 <h2 id="error-pages">Error Pages</h2>
 <p>Configures custom error pages served by this virtual host instead of the backend's own response. See
@@ -566,6 +584,44 @@ Turning it on clears the routes selected in <strong>Routes</strong>, after a con
 <li><strong>Default:</strong> <code>503</code></li>
 <li><strong>Required:</strong> yes</li>
 </ul>
+<h2 id="lua-scripts">Lua Scripts</h2>
+<p>Assigns <a href="/usp-aero/waap/latest/reference/gui/local-files/lua-scripts/">Lua scripts</a>
+ to this virtual host. Each assigned script runs for
+every request the virtual host handles; individual routes can assign further scripts on their own
+<a href="/usp-aero/waap/latest/reference/gui/vhosts/routes/lua-scripts/">Lua Scripts</a>
+ tab. Click &quot;Add lua script&quot; to add an entry, and &quot;Manage Lua
+Scripts&quot; to edit the available scripts.</p>
+<h3 id="localLuaScriptId">Lua Script</h3>
+<p>The <a href="/usp-aero/waap/latest/reference/gui/local-files/lua-scripts/">Lua script</a>
+ to run.</p>
+<ul>
+<li><strong>Values:</strong> one of the configured Lua scripts</li>
+<li><strong>Default:</strong> none</li>
+<li><strong>Required:</strong> yes</li>
+</ul>
+<h3 id="executionOrder">Execution Order</h3>
+<p>When the script runs relative to the <a href="/usp-aero/waap/latest/reference/gui/vhosts/rule-engine/">rule engine</a>
+:</p>
+<ul>
+<li>
+<p><strong>First</strong> runs the script <em>before</em> the rule engine, so the rule engine inspects whatever the script
+changed.</p>
+</li>
+<li>
+<p><strong>Last</strong> runs the script <em>after</em> the rule engine, so the script's changes are not inspected.</p>
+</li>
+<li>
+<p><strong>Values:</strong> <code>First</code>, <code>Last</code></p>
+</li>
+<li>
+<p><strong>Default:</strong> <code>First</code></p>
+</li>
+<li>
+<p><strong>Required:</strong> yes</p>
+</li>
+</ul>
+<p>The same script may be assigned more than once only with a different execution order; assigning it
+twice with the same order is rejected.</p>
 
 
         </article>
