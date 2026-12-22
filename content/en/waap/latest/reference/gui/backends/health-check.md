@@ -5,6 +5,9 @@ weight: 20
 
 # Health Check
 
+Settings that keep this backend's traffic on endpoints that are working: active health checking,
+passive health checking (outlier detection) and request retries. All are optional and off by default.
+
 ## Active Health Check
 
 ### Active Health Check {#hcEnabled}
@@ -85,3 +88,166 @@ The HTTP response status considered healthy.
 
 - **Values:** a whole number, `100`–`599`
 - **Default:** `200`
+
+## Passive Health Check
+
+Watches the real traffic to each endpoint and temporarily removes ("ejects") an endpoint that keeps
+failing, so new requests avoid it until it has had time to recover. Also known as outlier detection.
+It only makes a difference for a backend with more than one endpoint.
+
+### Passive Health Check {#phcEnabled}
+
+When enabled, failing endpoints are ejected based on the settings below.
+
+- **Values:** `on` or `off`
+- **Default:** `off`
+
+### Preset {#preset}
+
+A starting point for the settings below. Choosing a preset fills in its values; changing any value
+afterwards sets the preset to "Custom".
+
+- **Values:**
+  - **Default** — connection failures `2`, gateway errors `3`, ejection time `30s`, maximum ejected `50%`, panic threshold `50%`, evaluation interval `5s`
+  - **HSP compatible** — connection failures `1`, ejection time `60s`, maximum ejected `100%`, panic threshold `50%`, evaluation interval `5s`
+  - **Strict** — connection failures `1`, gateway errors `2`, 5xx errors `5`, ejection time `30s`, maximum ejected `50%`, panic threshold `50%`, evaluation interval `5s`
+  - **Custom** — any combination of the settings below
+- **Default:** `Default`
+
+### Eject after consecutive connection failures {#consecutiveLocalOriginFailures}
+
+How many connection failures to an endpoint in a row cause it to be ejected. A connection failure is
+a connection refused, a connection timeout or a TLS handshake failure.
+
+- **Values:** a whole number, `1`–`10`
+- **Default:** none
+- **Required:** yes
+
+### Eject after consecutive gateway errors {#gatewayErrorsEnabled}
+
+When enabled, an endpoint is also ejected after a number of gateway errors (the backend answers with
+`502`, `503` or `504`) in a row.
+
+- **Values:** `on` or `off`
+- **Default:** `off`
+
+### Consecutive gateway errors {#consecutiveGatewayErrors}
+
+How many gateway errors in a row cause an ejection. Shown when the setting above is enabled.
+
+- **Values:** a whole number, `1`–`20`
+- **Default:** `3`
+
+### Eject after consecutive 5xx errors {#fiveXxEnabled}
+
+When enabled, an endpoint is also ejected after a number of `5xx` answers in a row. Because this
+counts every server error, application errors can take otherwise healthy endpoints out of service.
+
+- **Values:** `on` or `off`
+- **Default:** `off`
+
+### Consecutive 5xx errors {#consecutive5xxErrors}
+
+How many `5xx` answers in a row cause an ejection. Shown when the setting above is enabled.
+
+- **Values:** a whole number, `1`–`20`
+- **Default:** `5`
+
+### Ejection time {#baseEjectionTime}
+
+How long an endpoint stays ejected the first time. Each further ejection of the same endpoint
+multiplies this by the number of times it has been ejected, so a repeatedly failing endpoint stays
+out for longer.
+
+- **Values:** [duration](../../value-types#duration)
+- **Default:** none
+- **Required:** yes
+
+### Advanced settings {#advancedEnabled}
+
+Reveals the settings below. They have sensible defaults and rarely need changing.
+
+- **Values:** `on` or `off`
+- **Default:** `off`
+
+### Maximum ejected endpoints {#maxEjectionPercent}
+
+The largest share of the backend's endpoints that may be ejected at the same time. At least one
+endpoint can always be ejected, even when that exceeds this share.
+
+- **Values:** a whole number, `1`–`100` (percent)
+- **Default:** none
+- **Required:** yes
+
+### Eject on high failure rate {#failureRateEnabled}
+
+When enabled, an endpoint is also ejected once its share of failed requests over an interval reaches
+the threshold below. This needs at least two endpoints and at least 50 requests to the endpoint in
+the interval.
+
+- **Values:** `on` or `off`
+- **Default:** `off`
+
+### Failure rate threshold {#failurePercentageThreshold}
+
+The percentage of failed requests at or above which an endpoint is ejected. Shown when the setting
+above is enabled.
+
+- **Values:** a whole number, `50`–`100` (percent)
+- **Default:** `85`
+
+### Panic threshold {#panicThreshold}
+
+When fewer than this share of the backend's endpoints are healthy, Aero WAAP stops ejecting and sends
+traffic to all endpoints, healthy or not, rather than overload the few that remain. Set to `0` to
+turn this off.
+
+- **Values:** a whole number, `0`–`100` (percent)
+- **Default:** none
+- **Required:** yes
+
+### Evaluation interval {#interval}
+
+How often ejected endpoints are re-evaluated and the failure rate is measured.
+
+- **Values:** [duration](../../value-types#duration)
+- **Default:** none
+- **Required:** yes
+
+## Retries
+
+Retries a failed request on another endpoint of the same backend, so a single failing endpoint does
+not surface as an error to the client. A retry always goes to a different endpoint than the one that
+just failed, when one is available.
+
+### Retries {#numRetries}
+
+How many times a request may be retried. `0` turns retries off.
+
+- **Values:** a whole number, `0`–`5`
+- **Default:** `0`
+- **Required:** yes
+
+### Retry on {#retryOn}
+
+Which failures trigger a retry. At least one condition must be chosen while retries are enabled.
+
+- **Values:** one or more of: **Connection failure** (connection refused, connection timeout or TLS
+  handshake failure)
+- **Default:** none
+- **Required:** yes, while retries are enabled
+
+### Timeout per attempt {#perTryTimeout}
+
+A time budget for each individual attempt. When empty, each attempt may use the full route timeout.
+
+- **Values:** [duration](../../value-types#duration)
+- **Default:** none
+
+## Comments {#comments}
+
+Free-text notes about this backend's health check and resilience settings. Not used by Aero WAAP; it
+is there for your own documentation.
+
+- **Values:** text
+- **Default:** none
