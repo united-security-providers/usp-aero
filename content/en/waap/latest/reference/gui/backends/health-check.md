@@ -120,7 +120,7 @@ How many connection failures to an endpoint in a row cause it to be ejected. A c
 a connection refused, a connection timeout or a TLS handshake failure.
 
 - **Values:** a whole number, `1`–`10`
-- **Default:** none
+- **Default:** `2`
 - **Required:** yes
 
 ### Eject after consecutive gateway errors {#gatewayErrorsEnabled}
@@ -129,7 +129,7 @@ When enabled, an endpoint is also ejected after a number of gateway errors (the 
 `502`, `503` or `504`) in a row.
 
 - **Values:** `on` or `off`
-- **Default:** `off`
+- **Default:** `on`
 
 ### Consecutive gateway errors {#consecutiveGatewayErrors}
 
@@ -160,7 +160,7 @@ multiplies this by the number of times it has been ejected, so a repeatedly fail
 out for longer.
 
 - **Values:** [duration](../../value-types#duration)
-- **Default:** none
+- **Default:** `30s`
 - **Required:** yes
 
 ### Advanced settings {#advancedEnabled}
@@ -176,14 +176,14 @@ The largest share of the backend's endpoints that may be ejected at the same tim
 endpoint can always be ejected, even when that exceeds this share.
 
 - **Values:** a whole number, `1`–`100` (percent)
-- **Default:** none
+- **Default:** `50`
 - **Required:** yes
 
 ### Eject on high failure rate {#failureRateEnabled}
 
 When enabled, an endpoint is also ejected once its share of failed requests over an interval reaches
-the threshold below. This needs at least two endpoints and at least 50 requests to the endpoint in
-the interval.
+the threshold below. This needs at least five endpoints that each receive at least 50 requests in
+the interval; with fewer, this setting has no effect.
 
 - **Values:** `on` or `off`
 - **Default:** `off`
@@ -203,7 +203,7 @@ traffic to all endpoints, healthy or not, rather than overload the few that rema
 turn this off.
 
 - **Values:** a whole number, `0`–`100` (percent)
-- **Default:** none
+- **Default:** `50`
 - **Required:** yes
 
 ### Evaluation interval {#interval}
@@ -211,7 +211,7 @@ turn this off.
 How often ejected endpoints are re-evaluated and the failure rate is measured.
 
 - **Values:** [duration](../../value-types#duration)
-- **Default:** none
+- **Default:** `5s`
 - **Required:** yes
 
 ## Retries
@@ -239,7 +239,9 @@ Which failures trigger a retry. At least one condition must be chosen while retr
 
 ### Timeout per attempt {#perTryTimeout}
 
-A time budget for each individual attempt. When empty, each attempt may use the full route timeout.
+The time limit for each individual attempt. An attempt that takes longer ends with a `504` and is not
+retried, so choose a value above the backend's slowest normal response time. When empty, each attempt
+may use the full route timeout.
 
 - **Values:** [duration](../../value-types#duration)
 - **Default:** none
