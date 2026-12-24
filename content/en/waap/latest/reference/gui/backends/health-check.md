@@ -163,12 +163,11 @@ out for longer.
 - **Default:** `30s`
 - **Required:** yes
 
-### Advanced settings {#advancedEnabled}
+### Advanced settings
 
-Reveals the settings below. They have sensible defaults and rarely need changing.
-
-- **Values:** `on` or `off`
-- **Default:** `off`
+The settings below are in a section that is closed at first. They always apply, whether the section is
+open or closed, and have sensible defaults that rarely need changing. The section cannot be closed
+while one of its fields has an invalid value.
 
 ### Maximum ejected endpoints {#maxEjectionPercent}
 
