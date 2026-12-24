@@ -32,6 +32,11 @@ The backend's endpoint address(es).
 
 Whether a TLS connection to the backend is configured on the backend's [TLS tab](tls).
 
+### Backend resilience {#resilience}
+
+A summary of the backend's [Health Check tab](health-check): the passive health check preset in use
+(or "Off") and the number of request retries.
+
 ### Actions {#actions}
 
 Open a backend's details ("Edit" or, in read-only mode, "Details"), or delete it. Deleting a backend
